@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Product;
 use App\Models\Category;
+use App\Models\Product;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
@@ -39,7 +39,7 @@ class ProductController extends Controller
         ]);
 
         $validated['slug'] = Str::slug($validated['name'])
-            . '-' . Str::lower(Str::random(5));
+            .'-'.Str::lower(Str::random(5));
 
         if ($request->hasFile('image')) {
             $validated['image'] = $request->file('image')
