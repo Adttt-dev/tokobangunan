@@ -37,7 +37,14 @@ body{background:#f4f6fa;color:#263247}
 .action small{color:#8792a3;line-height:1.5}
 .logout button{background:#e85b50;color:white;border:0;padding:10px 15px;border-radius:8px;cursor:pointer}
 @media(max-width:800px){.sidebar{width:190px}.stats{grid-template-columns:1fr}.content{padding:18px}}
-@media(max-width:550px){.layout{display:block}.sidebar{width:100%}.menu{display:grid;grid-template-columns:1fr 1fr}.content{padding:14px}.actions{grid-template-columns:1fr}.topbar{padding:18px}}
+@media(max-width:550px){
+    .layout{display:block}
+    .sidebar{width:100%}
+    .menu{display:grid;grid-template-columns:1fr 1fr}
+    .content{padding:14px}
+    .actions{grid-template-columns:1fr}
+    .topbar{padding:18px}
+}
 </style>
 </head>
 <body>
