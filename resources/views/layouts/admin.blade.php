@@ -34,6 +34,13 @@
                     </svg>
                     Produk
                 </a>
+                <a class="{{ request()->routeIs('admin.orders.*') ? 'active' : '' }}" href="{{ route('admin.orders.index') }}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 3h14v18H5z"/>
+                        <path d="M8 7h8M8 11h8M8 15h4"/>
+                    </svg>
+                    Pesanan
+                </a>
                 <a class="{{ request()->routeIs('admin.categories.*') ? 'active' : '' }}" href="{{ route('admin.categories.index') }}">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>

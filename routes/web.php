@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AdminCategoryController;
 use App\Http\Controllers\Admin\AdminContactController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminGalleryController;
+use App\Http\Controllers\Admin\AdminOrderController;
 use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\Admin\AdminStoreProfileController;
 use Illuminate\Support\Facades\Route;
@@ -31,6 +32,15 @@ Route::prefix('admin')
 
         Route::resource('products', AdminProductController::class)
             ->except('show');
+
+        Route::get('orders', [AdminOrderController::class, 'index'])
+            ->name('orders.index');
+        Route::get('orders/{order}', [AdminOrderController::class, 'show'])
+            ->name('orders.show');
+        Route::put('orders/{order}', [AdminOrderController::class, 'update'])
+            ->name('orders.update');
+        Route::get('orders/{order}/receipt', [AdminOrderController::class, 'receipt'])
+            ->name('orders.receipt');
 
         Route::resource('categories', AdminCategoryController::class)
             ->except('show');
