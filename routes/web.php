@@ -1,44 +1,7 @@
-
 <?php
-
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\AdminAuthController;
-use App\Http\Controllers\Admin\AdminDashboardController;
-use App\Http\Controllers\Admin\AdminProductController;
-use App\Http\Controllers\Admin\AdminCategoryController;
-use App\Http\Controllers\Admin\AdminProfileController;
-use App\Http\Controllers\Admin\AdminGalleryController;
-use App\Http\Controllers\Admin\AdminContactController;
-
-// LOGIN ADMIN
-Route::prefix('admin')->name('admin.')->group(function () {
-
-    Route::get('/login', [AdminAuthController::class, 'showLogin'])
-        ->name('login');
-
-    Route::post('/login', [AdminAuthController::class, 'login'])
-        ->name('login.process');
-
-});
-
-// HALAMAN ADMIN YANG MEMERLUKAN LOGIN
-Route::prefix('admin')
-    ->name('admin.')
-    ->middleware('admin.auth')
-    ->group(function () {
-
-        // Dashboard
-        Route::get('/dashboard', [AdminDashboardController::class, 'index'])
-            ->name('dashboard');
-
-        // Logout
-        Route::post('/logout', [AdminAuthController::class, 'logout'])
-            ->name('logout');
-
-        // Manajemen Produk
-        Route::resource('products', AdminProductController::class)
-            ->except(['show']);
-
-        // Fitur lainnya akan kita aktifkan setelah controllernya tersedia.
-
-    });
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Admin\{AdminAuthController,AdminDashboardController,AdminProductController,AdminCategoryController,AdminStoreProfileController,AdminGalleryController,AdminContactController};
+Route::get('/',[HomeController::class,'index'])->name('home');
+Route::prefix('admin')->name('admin.')->group(function(){Route::get('login',[AdminAuthController::class,'showLogin'])->name('login');Route::post('login',[AdminAuthController::class,'login'])->name('login.process');});
+Route::prefix('admin')->name('admin.')->middleware('admin.auth')->group(function(){Route::get('dashboard',[AdminDashboardController::class,'index'])->name('dashboard');Route::post('logout',[AdminAuthController::class,'logout'])->name('logout');Route::resource('products',AdminProductController::class)->except('show');Route::resource('categories',AdminCategoryController::class)->except('show');Route::get('profile',[AdminStoreProfileController::class,'edit'])->name('profile.edit');Route::put('profile',[AdminStoreProfileController::class,'update'])->name('profile.update');Route::get('gallery',[AdminGalleryController::class,'index'])->name('gallery.index');Route::post('gallery',[AdminGalleryController::class,'store'])->name('gallery.store');Route::delete('gallery/{gallery}',[AdminGalleryController::class,'destroy'])->name('gallery.destroy');Route::get('contact',[AdminContactController::class,'edit'])->name('contact.edit');Route::put('contact',[AdminContactController::class,'update'])->name('contact.update');});
