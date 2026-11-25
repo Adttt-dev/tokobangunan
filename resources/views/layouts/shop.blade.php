@@ -16,7 +16,7 @@
                 <a href="{{ route('shop.orders.index') }}">Pesanan Saya</a>
                 <form method="post" action="{{ route('shop.logout') }}">@csrf<button>Keluar</button></form>
             @else
-                <a href="{{ route('shop.login') }}">Masuk</a>
+                <a href="{{ route('login') }}">Masuk</a>
                 <a class="shop-nav-btn" href="{{ route('shop.register') }}">Daftar</a>
             @endauth
         </nav>
