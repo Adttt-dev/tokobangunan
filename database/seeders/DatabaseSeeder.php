@@ -13,7 +13,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call(BuildingCategorySeeder::class);
+        $this->call([
+            BuildingCategorySeeder::class,
+            DemoStoreSeeder::class,
+        ]);
 
         // User::factory(10)->create();
 

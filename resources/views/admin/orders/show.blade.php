@@ -70,7 +70,7 @@
                 <tbody>
                     @foreach($order->items as $item)
                         <tr>
-                            <td>{{ $item->product_name }}</td>
+                            <td><div class="product-cell">@if($item->product_image)<img src="{{ asset('storage/'.$item->product_image) }}" alt="{{ $item->product_name }}">@else<span class="product-thumb">UB</span>@endif<b>{{ $item->product_name }}</b></div></td>
                             <td>Rp {{ number_format($item->price, 0, ',', '.') }}</td>
                             <td>{{ $item->quantity }}</td>
                             <td>Rp {{ number_format($item->subtotal, 0, ',', '.') }}</td>

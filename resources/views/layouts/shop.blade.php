@@ -9,14 +9,16 @@
 <body class="shop-body">
     <header class="shop-header">
         <a class="shop-brand" href="{{ route('shop.catalog') }}"><span>UB</span> USAHA BERSAMA 2</a>
-        <nav>
-            <a href="{{ route('shop.catalog') }}">Katalog</a>
-            <a href="{{ route('shop.cart') }}">Keranjang ({{ count(session('cart', [])) }})</a>
+        <nav class="shop-nav">
+            <a class="shop-nav-icon" href="{{ route('shop.catalog') }}" aria-label="Katalog" data-tip="Katalog"><span>⌂</span></a>
+            <a class="shop-nav-icon" href="{{ route('shop.cart') }}" aria-label="Keranjang" data-tip="Keranjang"><span>🛒</span><i>{{ count(session('cart', [])) }}</i></a>
             @auth
-                <a href="{{ route('shop.orders.index') }}">Pesanan Saya</a>
-                <form method="post" action="{{ route('shop.logout') }}">@csrf<button>Keluar</button></form>
+                <a class="shop-nav-icon" href="{{ route('shop.orders.index') }}" aria-label="Pesanan Saya" data-tip="Pesanan Saya"><span>▤</span></a>
+                <a class="shop-nav-icon" href="{{ route('shop.profile.edit') }}" aria-label="Profil" data-tip="Profil">
+                    @if(auth()->user()->avatar)<img src="{{ asset('storage/'.auth()->user()->avatar) }}" alt="Profil">@else<span>☺</span>@endif
+                </a>
             @else
-                <a href="{{ route('login') }}">Masuk</a>
+                <a class="shop-nav-icon" href="{{ route('login') }}" aria-label="Masuk" data-tip="Masuk"><span>↪</span></a>
                 <a class="shop-nav-btn" href="{{ route('shop.register') }}">Daftar</a>
             @endauth
         </nav>

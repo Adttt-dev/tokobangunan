@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\StoreContact;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -24,6 +25,7 @@ class ShopController extends Controller
         return view('shop.catalog', [
             'products' => $products,
             'categories' => Category::where('is_active', true)->orderBy('name')->get(),
+            'contact' => StoreContact::first(),
         ]);
     }
 
@@ -117,6 +119,8 @@ class ShopController extends Controller
                 'customer_name' => $request->user()->name,
                 'customer_phone' => $data['customer_phone'],
                 'customer_address' => $data['customer_address'],
+                'status_changed_at' => now(),
+                'status_seen_at' => now(),
                 'total_amount' => $total,
             ]);
 
@@ -126,6 +130,7 @@ class ShopController extends Controller
                 $order->items()->create([
                     'product_id' => $product->id,
                     'product_name' => $product->name,
+                    'product_image' => $product->image,
                     'price' => $product->price,
                     'quantity' => $quantity,
                     'subtotal' => $subtotal,
@@ -143,7 +148,13 @@ class ShopController extends Controller
 
     public function orders(Request $request)
     {
-        return view('shop.orders.index', ['orders' => $request->user()->orders()->latest()->paginate(10)]);
+        $orders = $request->user()->orders()->with('items')->latest()->paginate(10);
+        $orders->getCollection()->each(function (Order $order) {
+            $order->has_status_update = $order->status_changed_at && ! $order->status_seen_at;
+        });
+        $request->user()->orders()->whereNull('status_seen_at')->whereNotNull('status_changed_at')->update(['status_seen_at' => now()]);
+
+        return view('shop.orders.index', ['orders' => $orders]);
     }
 
     public function showOrder(Request $request, Order $order)

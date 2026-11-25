@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\AdminGalleryController;
 use App\Http\Controllers\Admin\AdminOrderController;
 use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\Admin\AdminStoreProfileController;
+use App\Http\Controllers\CustomerProfileController;
 use App\Http\Controllers\ShopAuthController;
 use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
@@ -23,6 +24,8 @@ Route::patch('cart/{product}', [ShopController::class, 'updateCart'])->name('sho
 
 Route::middleware('auth')->group(function () {
     Route::post('logout', [ShopAuthController::class, 'logout'])->name('shop.logout');
+    Route::get('profile', [CustomerProfileController::class, 'edit'])->name('shop.profile.edit');
+    Route::put('profile', [CustomerProfileController::class, 'update'])->name('shop.profile.update');
     Route::get('checkout', [ShopController::class, 'checkout'])->name('shop.checkout');
     Route::post('checkout', [ShopController::class, 'placeOrder'])->name('shop.checkout.store');
     Route::get('orders', [ShopController::class, 'orders'])->name('shop.orders.index');

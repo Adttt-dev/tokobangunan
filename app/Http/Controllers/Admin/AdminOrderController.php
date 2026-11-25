@@ -11,6 +11,7 @@ class AdminOrderController extends Controller
     public function index(Request $request)
     {
         $orders = Order::query()
+            ->with('items')
             ->when($request->filled('status'), fn ($query) => $query->where('status', $request->status))
             ->latest()
             ->paginate(12)
@@ -37,9 +38,13 @@ class AdminOrderController extends Controller
             'admin_note' => 'nullable|string|max:1000',
         ]);
 
+        if ($order->status !== $data['status']) {
+            $data['status_changed_at'] = now();
+            $data['status_seen_at'] = null;
+        }
         $order->update($data);
 
-        return back()->with('success', 'Status pesanan diperbarui.');
+        return back()->with('success', 'Status pesanan diperbarui dan pelanggan mendapat notifikasi.');
     }
 
     public function receipt(Order $order)

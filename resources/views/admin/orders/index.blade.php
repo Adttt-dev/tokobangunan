@@ -25,7 +25,7 @@
             <table>
                 <thead>
                     <tr>
-                        <th>No. Pesanan</th>
+                        <th>Pesanan & Produk</th>
                         <th>Pelanggan</th>
                         <th>Total</th>
                         <th>Status</th>
@@ -36,7 +36,7 @@
                 <tbody>
                     @forelse($orders as $order)
                         <tr>
-                            <td><b>{{ $order->order_number }}</b></td>
+                            <td><div class="order-product-preview">@php($firstItem = $order->items->first()) @if($firstItem?->product_image)<img src="{{ asset('storage/'.$firstItem->product_image) }}" alt="{{ $firstItem->product_name }}">@else<span>UB</span>@endif<div><b>{{ $order->order_number }}</b><small>{{ $firstItem?->product_name ?? 'Produk pesanan' }}@if($order->items->count() > 1) +{{ $order->items->count() - 1 }} lainnya@endif</small></div></div></td>
                             <td>
                                 {{ $order->customer_name }}
                                 @if($order->customer_phone)

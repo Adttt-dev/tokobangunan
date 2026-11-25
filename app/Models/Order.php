@@ -21,12 +21,16 @@ class Order extends Model
         'customer_phone',
         'customer_address',
         'status',
+        'status_changed_at',
+        'status_seen_at',
         'admin_note',
         'total_amount',
     ];
 
     protected $casts = [
         'total_amount' => 'decimal:2',
+        'status_changed_at' => 'datetime',
+        'status_seen_at' => 'datetime',
     ];
 
     public function items()
