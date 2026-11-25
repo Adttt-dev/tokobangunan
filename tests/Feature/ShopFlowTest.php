@@ -58,7 +58,8 @@ class ShopFlowTest extends TestCase
             'role' => 'customer',
         ]);
 
-        $this->post(route('shop.cart.add', $product))->assertSessionHas('success');
+        $this->post(route('shop.cart.add', $product), ['quantity' => 1])->assertSessionHas('success');
+        $this->post(route('shop.cart.add', $product), ['quantity' => 5])->assertSessionHas('error');
 
         $this->post('/checkout', [
             'customer_phone' => '08123456789',

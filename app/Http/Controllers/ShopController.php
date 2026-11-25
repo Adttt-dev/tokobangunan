@@ -46,8 +46,16 @@ class ShopController extends Controller
     {
         abort_unless($product->is_active && $product->stock > 0, 422, 'Produk tidak tersedia.');
         $data = $request->validate(['quantity' => 'nullable|integer|min:1']);
+        $quantity = $data['quantity'] ?? 1;
         $cart = $request->session()->get('cart', []);
-        $cart[$product->id] = min(($cart[$product->id] ?? 0) + ($data['quantity'] ?? 1), $product->stock);
+        $currentQuantity = $cart[$product->id] ?? 0;
+        $requestedTotal = $currentQuantity + $quantity;
+
+        if ($requestedTotal > $product->stock) {
+            return back()->with('error', "Stok {$product->name} kurang. Tersedia {$product->stock} {$product->unit}; jumlah di keranjang {$currentQuantity}.");
+        }
+
+        $cart[$product->id] = $requestedTotal;
         $request->session()->put('cart', $cart);
 
         return back()->with('success', 'Produk masuk keranjang.');
@@ -59,8 +67,10 @@ class ShopController extends Controller
         $cart = $request->session()->get('cart', []);
         if ($data['quantity'] === 0) {
             unset($cart[$product->id]);
+        } elseif ($data['quantity'] > $product->stock) {
+            return back()->with('error', "Stok {$product->name} kurang. Tersedia {$product->stock} {$product->unit}.");
         } else {
-            $cart[$product->id] = min($data['quantity'], $product->stock);
+            $cart[$product->id] = $data['quantity'];
         }
         $request->session()->put('cart', $cart);
 
