@@ -33,6 +33,8 @@ class ShopFlowTest extends TestCase
         $this->post('/register', [
             'name' => 'Pelanggan Test',
             'email' => 'pelanggan@example.com',
+            'phone' => '08123456789',
+            'address' => 'Jl. Bangunan No. 1',
             'password' => 'password123',
             'password_confirmation' => 'password123',
         ])->assertRedirect('/');
@@ -48,6 +50,12 @@ class ShopFlowTest extends TestCase
             'customer_phone' => '08123456789',
             'customer_address' => 'Jl. Bangunan No. 1',
         ])->assertRedirect();
+
+        $this->assertDatabaseHas('users', [
+            'email' => 'pelanggan@example.com',
+            'phone' => '08123456789',
+            'address' => 'Jl. Bangunan No. 1',
+        ]);
 
         $this->assertDatabaseHas('orders', [
             'user_id' => User::where('email', 'pelanggan@example.com')->value('id'),

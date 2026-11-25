@@ -76,7 +76,11 @@ class ShopController extends Controller
         ] : null)->filter();
         abort_if($items->isEmpty(), 422, 'Produk tidak tersedia.');
 
-        return view('shop.checkout', ['items' => $items, 'total' => $items->sum('subtotal')]);
+        return view('shop.checkout', [
+            'items' => $items,
+            'total' => $items->sum('subtotal'),
+            'user' => $request->user(),
+        ]);
     }
 
     public function placeOrder(Request $request)
@@ -89,6 +93,11 @@ class ShopController extends Controller
         abort_if($cart->isEmpty(), 422, 'Keranjang masih kosong.');
 
         $order = DB::transaction(function () use ($cart, $data, $request) {
+            $request->user()->update([
+                'phone' => $data['customer_phone'],
+                'address' => $data['customer_address'],
+            ]);
+
             $products = Product::lockForUpdate()->whereIn('id', $cart->keys())->where('is_active', true)->get()->keyBy('id');
             if ($products->count() !== $cart->count()) {
                 abort(422, 'Satu atau lebih produk sudah tidak tersedia.');

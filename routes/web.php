@@ -13,6 +13,7 @@ use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ShopController::class, 'catalog'])->name('shop.catalog');
+Route::get('login', [ShopAuthController::class, 'showLogin'])->name('login');
 Route::get('login', [ShopAuthController::class, 'showLogin'])->name('shop.login');
 Route::post('login', [ShopAuthController::class, 'login'])->name('shop.login.process');
 Route::get('register', [ShopAuthController::class, 'showRegister'])->name('shop.register');

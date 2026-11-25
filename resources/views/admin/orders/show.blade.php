@@ -15,12 +15,18 @@
     </div>
 
     <div class="order-detail-grid">
-        <section class="panel">
-            <h2>Data Pelanggan</h2>
+        <section class="panel customer-location-card">
+            <div class="customer-location-heading">
+                <div>
+                    <p>Informasi pengambilan</p>
+                    <h2>Lokasi Pelanggan</h2>
+                </div>
+                <span class="location-pin">⌖</span>
+            </div>
             <div class="info-grid">
-                <div><span>Nama</span><b>{{ $order->customer_name }}</b></div>
-                <div><span>Telepon</span><b>{{ $order->customer_phone ?: '-' }}</b></div>
-                <div class="info-wide"><span>Alamat</span><p>{{ $order->customer_address ?: '-' }}</p></div>
+                <div><span>Nama Pemesan</span><b>{{ $order->customer_name }}</b></div>
+                <div><span>WhatsApp / Telepon</span><b>{{ $order->customer_phone ?: '-' }}</b></div>
+                <div class="info-wide"><span>Alamat Lengkap</span><p>{{ $order->customer_address ?: '-' }}</p></div>
             </div>
         </section>
 

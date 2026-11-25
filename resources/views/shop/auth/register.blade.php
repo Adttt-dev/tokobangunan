@@ -11,6 +11,8 @@
             @if($errors->any())<div class="shop-error">{{ $errors->first() }}</div>@endif
             <label>Nama lengkap<input name="name" value="{{ old('name') }}" required></label>
             <label>Email<input type="email" name="email" value="{{ old('email') }}" required></label>
+            <label>Nomor WhatsApp / Telepon<input name="phone" value="{{ old('phone') }}" required></label>
+            <label>Alamat lengkap<textarea name="address" required placeholder="Nama jalan, nomor rumah, kelurahan, kecamatan, kota/kabupaten, kode pos">{{ old('address') }}</textarea></label>
             <label>Password<input type="password" name="password" minlength="8" required></label>
             <label>Konfirmasi password<input type="password" name="password_confirmation" minlength="8" required></label>
             <button>Buat Akun</button>
