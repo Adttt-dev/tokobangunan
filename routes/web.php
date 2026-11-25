@@ -32,11 +32,7 @@ Route::middleware('auth')->group(function () {
 Route::prefix('admin')
     ->name('admin.')
     ->group(function () {
-        Route::get('login', [AdminAuthController::class, 'showLogin'])
-            ->name('login');
-
-        Route::post('login', [AdminAuthController::class, 'login'])
-            ->name('login.process');
+        Route::redirect('login', '/login')->name('login');
     });
 
 Route::prefix('admin')

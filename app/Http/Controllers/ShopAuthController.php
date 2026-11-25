@@ -21,13 +21,28 @@ class ShopAuthController extends Controller
             'password' => 'required',
         ]);
 
+        $adminEmail = config('admin.email');
+        $adminPassword = config('admin.password');
+
+        if (
+            $adminEmail &&
+            $adminPassword &&
+            hash_equals($adminEmail, $credentials['email']) &&
+            hash_equals($adminPassword, $credentials['password'])
+        ) {
+            $request->session()->regenerate();
+            $request->session()->put('admin_logged_in', true);
+
+            return redirect()->route('admin.dashboard');
+        }
+
         if (Auth::attempt([...$credentials, 'role' => 'customer'], $request->boolean('remember'))) {
             $request->session()->regenerate();
 
             return redirect()->intended(route('shop.catalog'));
         }
 
-        return back()->withInput($request->only('email'))->with('error', 'Email atau password pelanggan salah.');
+        return back()->withInput($request->only('email'))->with('error', 'Email atau password salah.');
     }
 
     public function showRegister()
