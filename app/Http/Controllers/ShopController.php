@@ -1,0 +1,146 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Category;
+use App\Models\Order;
+use App\Models\Product;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+
+class ShopController extends Controller
+{
+    public function catalog(Request $request)
+    {
+        $products = Product::with('category')
+            ->where('is_active', true)
+            ->when($request->filled('search'), fn ($query) => $query->where('name', 'like', '%'.$request->search.'%'))
+            ->when($request->filled('category'), fn ($query) => $query->where('category_id', $request->category))
+            ->latest()
+            ->paginate(12)
+            ->withQueryString();
+
+        return view('shop.catalog', [
+            'products' => $products,
+            'categories' => Category::where('is_active', true)->orderBy('name')->get(),
+        ]);
+    }
+
+    public function cart(Request $request)
+    {
+        $cart = collect($request->session()->get('cart', []));
+        $products = Product::whereIn('id', $cart->keys())->get()->keyBy('id');
+        $items = $cart->map(function ($quantity, $productId) use ($products) {
+            $product = $products->get($productId);
+
+            return $product ? ['product' => $product, 'quantity' => $quantity, 'subtotal' => $product->price * $quantity] : null;
+        })->filter();
+
+        return view('shop.cart', ['items' => $items, 'total' => $items->sum('subtotal')]);
+    }
+
+    public function addToCart(Request $request, Product $product)
+    {
+        abort_unless($product->is_active && $product->stock > 0, 422, 'Produk tidak tersedia.');
+        $data = $request->validate(['quantity' => 'nullable|integer|min:1']);
+        $cart = $request->session()->get('cart', []);
+        $cart[$product->id] = min(($cart[$product->id] ?? 0) + ($data['quantity'] ?? 1), $product->stock);
+        $request->session()->put('cart', $cart);
+
+        return back()->with('success', 'Produk masuk keranjang.');
+    }
+
+    public function updateCart(Request $request, Product $product)
+    {
+        $data = $request->validate(['quantity' => 'required|integer|min:0']);
+        $cart = $request->session()->get('cart', []);
+        if ($data['quantity'] === 0) {
+            unset($cart[$product->id]);
+        } else {
+            $cart[$product->id] = min($data['quantity'], $product->stock);
+        }
+        $request->session()->put('cart', $cart);
+
+        return back()->with('success', 'Keranjang diperbarui.');
+    }
+
+    public function checkout(Request $request)
+    {
+        $cart = collect($request->session()->get('cart', []));
+        abort_if($cart->isEmpty(), 422, 'Keranjang masih kosong.');
+
+        $products = Product::whereIn('id', $cart->keys())->where('is_active', true)->get()->keyBy('id');
+        $items = $cart->map(fn ($quantity, $id) => $products->has($id) ? [
+            'product' => $products[$id], 'quantity' => $quantity, 'subtotal' => $products[$id]->price * $quantity,
+        ] : null)->filter();
+        abort_if($items->isEmpty(), 422, 'Produk tidak tersedia.');
+
+        return view('shop.checkout', ['items' => $items, 'total' => $items->sum('subtotal')]);
+    }
+
+    public function placeOrder(Request $request)
+    {
+        $data = $request->validate([
+            'customer_phone' => 'required|string|max:50',
+            'customer_address' => 'required|string|max:1000',
+        ]);
+        $cart = collect($request->session()->get('cart', []));
+        abort_if($cart->isEmpty(), 422, 'Keranjang masih kosong.');
+
+        $order = DB::transaction(function () use ($cart, $data, $request) {
+            $products = Product::lockForUpdate()->whereIn('id', $cart->keys())->where('is_active', true)->get()->keyBy('id');
+            if ($products->count() !== $cart->count()) {
+                abort(422, 'Satu atau lebih produk sudah tidak tersedia.');
+            }
+
+            $total = 0;
+            foreach ($cart as $id => $quantity) {
+                if ($products[$id]->stock < $quantity) {
+                    abort(422, 'Stok '.$products[$id]->name.' tidak mencukupi.');
+                }
+                $total += $products[$id]->price * $quantity;
+            }
+
+            $order = Order::create([
+                'user_id' => $request->user()->id,
+                'order_number' => 'UB2-'.now()->format('YmdHis').'-'.Str::upper(Str::random(4)),
+                'customer_name' => $request->user()->name,
+                'customer_phone' => $data['customer_phone'],
+                'customer_address' => $data['customer_address'],
+                'total_amount' => $total,
+            ]);
+
+            foreach ($cart as $id => $quantity) {
+                $product = $products[$id];
+                $subtotal = $product->price * $quantity;
+                $order->items()->create([
+                    'product_id' => $product->id,
+                    'product_name' => $product->name,
+                    'price' => $product->price,
+                    'quantity' => $quantity,
+                    'subtotal' => $subtotal,
+                ]);
+                $product->decrement('stock', $quantity);
+            }
+
+            return $order;
+        });
+
+        $request->session()->forget('cart');
+
+        return redirect()->route('shop.orders.show', $order)->with('success', 'Pesanan berhasil dibuat. Menunggu konfirmasi toko.');
+    }
+
+    public function orders(Request $request)
+    {
+        return view('shop.orders.index', ['orders' => $request->user()->orders()->latest()->paginate(10)]);
+    }
+
+    public function showOrder(Request $request, Order $order)
+    {
+        abort_unless($order->user_id === $request->user()->id, 403);
+
+        return view('shop.orders.show', ['order' => $order->load('items')]);
+    }
+}

@@ -8,7 +8,26 @@ use App\Http\Controllers\Admin\AdminGalleryController;
 use App\Http\Controllers\Admin\AdminOrderController;
 use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\Admin\AdminStoreProfileController;
+use App\Http\Controllers\ShopAuthController;
+use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/', [ShopController::class, 'catalog'])->name('shop.catalog');
+Route::get('login', [ShopAuthController::class, 'showLogin'])->name('shop.login');
+Route::post('login', [ShopAuthController::class, 'login'])->name('shop.login.process');
+Route::get('register', [ShopAuthController::class, 'showRegister'])->name('shop.register');
+Route::post('register', [ShopAuthController::class, 'register'])->name('shop.register.store');
+Route::get('cart', [ShopController::class, 'cart'])->name('shop.cart');
+Route::post('cart/{product}', [ShopController::class, 'addToCart'])->name('shop.cart.add');
+Route::patch('cart/{product}', [ShopController::class, 'updateCart'])->name('shop.cart.update');
+
+Route::middleware('auth')->group(function () {
+    Route::post('logout', [ShopAuthController::class, 'logout'])->name('shop.logout');
+    Route::get('checkout', [ShopController::class, 'checkout'])->name('shop.checkout');
+    Route::post('checkout', [ShopController::class, 'placeOrder'])->name('shop.checkout.store');
+    Route::get('orders', [ShopController::class, 'orders'])->name('shop.orders.index');
+    Route::get('orders/{order}', [ShopController::class, 'showOrder'])->name('shop.orders.show');
+});
 
 Route::prefix('admin')
     ->name('admin.')

@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -9,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (Schema::hasColumn('products', 'category_id')) {
+            return;
+        }
+
         Schema::table('products', function (Blueprint $table) {
             $table->foreignId('category_id')
                 ->nullable()
@@ -19,8 +22,10 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('products', function (Blueprint $table) {
-            $table->dropConstrainedForeignId('category_id');
-        });
+        if (Schema::hasColumn('products', 'category_id')) {
+            Schema::table('products', function (Blueprint $table) {
+                $table->dropConstrainedForeignId('category_id');
+            });
+        }
     }
 };
