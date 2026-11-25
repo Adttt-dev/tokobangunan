@@ -16,7 +16,7 @@
             <label>Password<input type="password" name="password" minlength="8" required></label>
             <label>Konfirmasi password<input type="password" name="password_confirmation" minlength="8" required></label>
             <button>Buat Akun</button>
-            <small>Sudah punya akun? <a href="{{ route('shop.login') }}">Masuk</a></small>
+            <small>Sudah punya akun? <a href="{{ route('login') }}">Masuk</a></small>
         </form>
     </section>
 @endsection

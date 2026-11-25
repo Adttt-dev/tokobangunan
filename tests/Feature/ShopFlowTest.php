@@ -13,6 +13,20 @@ class ShopFlowTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_guest_checkout_redirects_to_login_and_registration_returns_to_checkout(): void
+    {
+        $this->get('/checkout')->assertRedirect('/login');
+
+        $this->from('/checkout')->post('/register', [
+            'name' => 'Pelanggan Test',
+            'email' => 'pelanggan@example.com',
+            'phone' => '08123456789',
+            'address' => 'Jl. Bangunan No. 1',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+        ])->assertRedirect('/checkout');
+    }
+
     public function test_customer_can_register_add_product_and_create_order(): void
     {
         $category = Category::create([

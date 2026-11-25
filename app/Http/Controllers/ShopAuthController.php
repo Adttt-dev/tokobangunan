@@ -72,7 +72,7 @@ class ShopAuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('shop.catalog')->with('success', 'Akun berhasil dibuat. Selamat berbelanja.');
+        return redirect()->intended(route('shop.catalog'))->with('success', 'Akun berhasil dibuat. Selamat berbelanja.');
     }
 
     public function logout(Request $request)
