@@ -14,14 +14,6 @@
     <section class="panel">
         <form class="filters">
             <input name="search" value="{{ request('search') }}" placeholder="Cari produk...">
-            <select name="category">
-                <option value="">Semua kategori</option>
-                @foreach($categories as $category)
-                    <option value="{{ $category->id }}" @selected(request('category') == $category->id)>
-                        {{ $category->name }}
-                    </option>
-                @endforeach
-            </select>
             <button class="btn secondary">Filter</button>
         </form>
 
@@ -30,7 +22,6 @@
                 <thead>
                     <tr>
                         <th>Produk</th>
-                        <th>Kategori</th>
                         <th>Harga</th>
                         <th>Stok</th>
                         <th>Status</th>
@@ -46,7 +37,6 @@
                                 @endif
                                 <b>{{ $product->name }}</b>
                             </td>
-                            <td>{{ $product->category?->name ?? '-' }}</td>
                             <td>Rp {{ number_format($product->price, 0, ',', '.') }}</td>
                             <td>{{ $product->stock }} {{ $product->unit }}</td>
                             <td>
@@ -64,7 +54,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="6">Belum ada produk.</td></tr>
+                        <tr><td colspan="5">Belum ada produk.</td></tr>
                     @endforelse
                 </tbody>
             </table>

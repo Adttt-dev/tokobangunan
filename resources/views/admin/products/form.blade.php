@@ -17,18 +17,6 @@
                 </label>
 
                 <label>
-                    Kategori
-                    <select name="category_id">
-                        <option value="">Tanpa kategori</option>
-                        @foreach($categories as $category)
-                            <option value="{{ $category->id }}" @selected(old('category_id', $product->category_id) == $category->id)>
-                                {{ $category->name }}
-                            </option>
-                        @endforeach
-                    </select>
-                </label>
-
-                <label>
                     Harga
                     <input type="number" min="0" name="price" value="{{ old('price', $product->price) }}" required>
                 </label>

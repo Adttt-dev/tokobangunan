@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\StoreContact;
@@ -14,17 +13,15 @@ class ShopController extends Controller
 {
     public function catalog(Request $request)
     {
-        $products = Product::with('category')
+        $products = Product::query()
             ->where('is_active', true)
             ->when($request->filled('search'), fn ($query) => $query->where('name', 'like', '%'.$request->search.'%'))
-            ->when($request->filled('category'), fn ($query) => $query->where('category_id', $request->category))
             ->latest()
             ->paginate(12)
             ->withQueryString();
 
         return view('shop.catalog', [
             'products' => $products,
-            'categories' => Category::where('is_active', true)->orderBy('name')->get(),
             'contact' => StoreContact::first(),
         ]);
     }
