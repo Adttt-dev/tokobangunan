@@ -9,8 +9,12 @@ use Illuminate\Support\Facades\Hash;
 
 class ShopAuthController extends Controller
 {
-    public function showLogin()
+    public function showLogin(Request $request)
     {
+        if ($request->user()) {
+            return view('shop.profile.edit', ['user' => $request->user()]);
+        }
+
         return view('shop.auth.login');
     }
 

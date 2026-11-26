@@ -19,7 +19,7 @@ class CustomerProfileTest extends TestCase
             'address' => 'Alamat Lama', 'password' => Hash::make('password123'), 'role' => 'customer',
         ]);
 
-        $this->actingAs($user)->put('/profile', [
+        $this->actingAs($user)->put('/login/profile', [
             'name' => 'Nama Baru', 'email' => 'baru@example.com', 'phone' => '08123456789',
             'address' => 'Alamat Baru', 'password' => 'password456', 'password_confirmation' => 'password456',
         ])->assertSessionHas('success');

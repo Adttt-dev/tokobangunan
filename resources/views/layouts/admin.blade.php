@@ -10,9 +10,15 @@
     <div class="admin-shell">
         <aside class="admin-sidebar">
             <a class="brand" href="{{ route('admin.dashboard') }}">
-                <span class="brand-mark">UB</span>
+                <span class="brand-mark">
+                    @if ($storeProfile?->logo)
+                        <img src="{{ asset('storage/' . $storeProfile->logo) }}" alt="Logo {{ $storeProfile->name }}">
+                    @else
+                        {{ strtoupper(mb_substr($storeProfile?->name ?: 'UB', 0, 2)) }}
+                    @endif
+                </span>
                 <span>
-                    <b>USAHA BERSAMA</b>
+                    <b>{{ $storeProfile?->name ?: 'USAHA BERSAMA' }}</b>
                     <small>ADMIN PANEL</small>
                 </span>
             </a>
@@ -40,27 +46,6 @@
                         <path d="M8 7h8M8 11h8M8 15h4"/>
                     </svg>
                     Pesanan
-                </a>
-                <a class="{{ request()->routeIs('admin.categories.*') ? 'active' : '' }}" href="{{ route('admin.categories.index') }}">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>
-                    </svg>
-                    Kategori
-                </a>
-                <a class="{{ request()->routeIs('admin.profile.*') ? 'active' : '' }}" href="{{ route('admin.profile.edit') }}">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="12" cy="8" r="4"/>
-                        <path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>
-                    </svg>
-                    Profil Toko
-                </a>
-                <a class="{{ request()->routeIs('admin.gallery.*') ? 'active' : '' }}" href="{{ route('admin.gallery.index') }}">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <rect x="3" y="4" width="18" height="16" rx="2"/>
-                        <circle cx="8" cy="9" r="1"/>
-                        <path d="m4 18 5-5 4 3 3-3 4 5"/>
-                    </svg>
-                    Galeri
                 </a>
                 <a class="{{ request()->routeIs('admin.contact.*') ? 'active' : '' }}" href="{{ route('admin.contact.edit') }}">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
