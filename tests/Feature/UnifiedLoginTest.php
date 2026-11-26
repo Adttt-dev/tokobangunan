@@ -26,6 +26,17 @@ class UnifiedLoginTest extends TestCase
         $this->get(route('admin.dashboard'))->assertOk();
     }
 
+    public function test_admin_login_endpoint_is_not_available(): void
+    {
+        $this->get('/admin/login')->assertNotFound();
+        $this->post('/admin/login', ['email' => 'admin@example.com', 'password' => 'admin-password'])->assertNotFound();
+    }
+
+    public function test_unauthenticated_admin_route_redirects_to_unified_login(): void
+    {
+        $this->get('/admin/dashboard')->assertRedirect(route('login'));
+    }
+
     public function test_customer_login_redirects_to_marketplace(): void
     {
         $user = User::create([
