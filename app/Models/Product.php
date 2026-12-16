@@ -14,4 +14,23 @@ class Product extends Model
     {
         return $this->belongsTo(Category::class);
     }
+
+    public function categoryInfo(): ?Category
+    {
+        if ($this->relationLoaded('category')) {
+            return $this->getRelation('category');
+        }
+
+        return $this->category()->first();
+    }
+
+    public function getCategoryNameAttribute(): ?string
+    {
+        return $this->categoryInfo()?->name;
+    }
+
+    public function getCategorySlugAttribute(): ?string
+    {
+        return $this->categoryInfo()?->slug;
+    }
 }

@@ -66,7 +66,7 @@
                                     <div>
                                         <b>{{ $product->name }}</b>
                                         <small>
-                                            {{ $product->category?->name ?? 'Tanpa kategori' }}
+                                            {{ $product->category_name ?? 'Tanpa kategori' }}
                                             @if ($product->brand) &middot; {{ $product->brand }} @endif
                                         </small>
                                     </div>

@@ -35,7 +35,7 @@
                 <a class="red-product-image" href="{{ route('shop.product.show', $product) }}">@if ($product->image)<img src="{{ asset('media/' . $product->image) }}" alt="{{ $product->name }}" loading="lazy">@else<span>UB</span>@endif</a>
                 <div class="red-product-body">
                     <span class="red-stock {{ $product->stock < 1 ? 'empty' : ($product->stock <= 5 ? 'low' : '') }}"><i></i>{{ $product->stock < 1 ? 'Stok habis' : ($product->stock <= 5 ? 'Stok menipis' : 'Stok tersedia') }} &middot; {{ $product->stock }} {{ $product->unit }}</span>
-                    @if ($product->category)<span class="red-cat-badge">{{ $product->category->name }}</span>@endif
+                    @if ($product->category_name)<span class="red-cat-badge">{{ $product->category_name }}</span>@endif
                     <h3><a href="{{ route('shop.product.show', $product) }}">{{ $product->name }}</a></h3>
                     <p class="red-product-meta">@if ($product->brand){{ $product->brand }}@endif @if ($product->brand && $product->specification) &middot; @endif @if ($product->specification){{ $product->specification }}@endif @if (! $product->brand && ! $product->specification){{ $product->unit }}@endif</p>
                     <p>Harga per {{ $product->unit }}</p>

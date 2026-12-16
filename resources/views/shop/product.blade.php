@@ -6,8 +6,8 @@
     <nav class="rd-crumb" aria-label="Breadcrumb">
         <a href="{{ route('shop.catalog') }}">Katalog</a>
         <span class="material-symbols-outlined">chevron_right</span>
-        @if ($product->category)
-            <a href="{{ route('shop.catalog', ['category' => $product->category->slug]) }}">{{ $product->category->name }}</a>
+        @if ($product->category_name)
+            <a href="{{ route('shop.catalog', ['category' => $product->category_slug]) }}">{{ $product->category_name }}</a>
             <span class="material-symbols-outlined">chevron_right</span>
         @endif
         <span aria-current="page">{{ $product->name }}</span>
@@ -26,7 +26,7 @@
         </div>
 
         <div class="rd-info">
-            <span class="rd-eyebrow">{{ $product->category?->name ?? 'Material Bangunan' }}</span>
+            <span class="rd-eyebrow">{{ $product->category_name ?? 'Material Bangunan' }}</span>
             <h1>{{ $product->name }}</h1>
             @if ($product->brand || $product->specification)
                 <p class="rd-subtitle">
