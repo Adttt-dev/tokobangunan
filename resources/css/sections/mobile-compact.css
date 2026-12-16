@@ -1,0 +1,817 @@
+@media (max-width: 767px) {
+    .shop-shell .shop-header .shop-header-inner {
+        height: 56px;
+        padding: 0 14px;
+    }
+    .shop-shell .shop-header .shop-brand > span,
+    .shop-shell .shop-header .shop-brand > img {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        font-size: 13px;
+    }
+    .shop-shell .shop-header .shop-brand b {
+        font-size: 12.5px;
+    }
+
+    .shop-content {
+        padding: 10px 14px 20px;
+        gap: 16px;
+    }
+
+    .red-hero {
+        padding: 20px 16px 54px;
+        border-radius: 16px;
+    }
+    .red-hero h1 {
+        margin: 12px 0;
+        font-size: clamp(22px, 6.8vw, 27px);
+    }
+    .red-hero-copy > p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+    .red-pill {
+        height: 26px;
+        padding: 0 10px;
+        font-size: 11px;
+    }
+    .red-hero-actions a {
+        height: 40px;
+        padding: 0 14px;
+        border-radius: 10px;
+        font-size: 12.5px;
+    }
+    .red-contact {
+        margin-top: 12px;
+        gap: 8px 12px;
+        font-size: 11.5px;
+    }
+
+    .red-search {
+        margin: -36px 6px 0;
+        padding: 8px;
+        border-radius: 12px;
+    }
+    .red-search form {
+        gap: 6px;
+    }
+    .red-search input {
+        height: 40px;
+        padding-left: 40px;
+        font-size: 13px;
+    }
+    .red-search label .material-symbols-outlined {
+        left: 12px;
+        font-size: 20px;
+    }
+    .red-search .red-primary {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+    }
+    .red-cat-strip {
+        gap: 6px;
+        margin-top: 8px;
+    }
+    .red-cat {
+        height: 31px;
+        padding: 0 11px;
+        font-size: 11.5px;
+    }
+    .red-cat small {
+        font-size: 9.5px;
+    }
+
+    .red-products {
+        gap: 10px;
+    }
+    .red-products > header h2 {
+        font-size: 16px;
+    }
+    .red-products > header p {
+        font-size: 11.5px;
+    }
+    .red-product-grid {
+        gap: 8px;
+    }
+    .red-product {
+        border-radius: 12px;
+    }
+    .red-product-image {
+        aspect-ratio: 4 / 3;
+    }
+    .red-stock {
+        top: 6px;
+        left: 6px;
+        gap: 4px;
+        padding: 2px 6px;
+        font-size: 10.5px;
+    }
+    .red-stock i {
+        width: 5px;
+        height: 5px;
+    }
+    .red-cat-badge {
+        padding: 1px 6px;
+        font-size: 10px;
+    }
+    .red-product-body {
+        gap: 3px;
+        padding: 8px;
+    }
+    .red-product-body h3 {
+        font-size: 13px;
+        line-height: 1.32;
+    }
+    .red-product-body p {
+        font-size: 11.5px;
+    }
+    .red-product-body strong {
+        padding-top: 4px;
+        font-size: 15px;
+    }
+    .red-buy {
+        grid-template-columns: 38px minmax(0, 1fr);
+        gap: 5px;
+        padding: 0 8px 8px;
+    }
+    .red-buy input,
+    .red-buy button {
+        height: 35px;
+        border-radius: 9px;
+        font-size: 12px;
+    }
+
+    .red-trust {
+        grid-auto-columns: 74%;
+        gap: 8px;
+        margin: 0 -14px;
+        padding: 2px 14px 4px;
+    }
+    .red-trust article {
+        gap: 10px;
+        padding: 12px;
+        border-radius: 12px;
+    }
+    .red-trust article > .material-symbols-outlined {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        font-size: 20px;
+    }
+    .red-trust h3 {
+        font-size: 14px;
+    }
+    .red-trust p {
+        font-size: 11.5px;
+    }
+
+    .red-page-head {
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+    .red-page-head h1 {
+        font-size: 22px;
+    }
+    .red-page-head p,
+    .red-overline {
+        font-size: 11px;
+    }
+    .red-secondary {
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-size: 12px;
+    }
+    .red-steps {
+        gap: 5px;
+        margin-bottom: 16px;
+        padding: 9px 11px;
+        border-radius: 12px;
+    }
+    .red-steps li {
+        font-size: 10.5px;
+    }
+    .red-steps i {
+        padding: 3px 6px;
+        font-size: 10px;
+    }
+
+    .red-cart-layout {
+        gap: 14px;
+    }
+    .red-cart-items,
+    .red-summary,
+    .red-order-card {
+        border-radius: 12px;
+    }
+    .red-cart-item {
+        gap: 10px;
+        padding: 12px;
+    }
+    .red-cart-image {
+        width: 64px;
+        height: 64px;
+        border-radius: 10px;
+    }
+    .red-cart-name h3 {
+        font-size: 13.5px;
+    }
+    .red-cart-name p {
+        font-size: 11.5px;
+    }
+    .red-cart-actions {
+        gap: 8px;
+    }
+    .red-cart-actions input {
+        width: 48px;
+        height: 34px;
+        border-radius: 9px;
+        font-size: 12px;
+    }
+    .red-cart-actions button {
+        height: 34px;
+        padding: 0 8px;
+    }
+    .red-cart-actions strong {
+        font-size: 13px;
+    }
+    .red-summary {
+        padding: 14px;
+    }
+    .red-summary h2 {
+        font-size: 16px;
+    }
+    .red-summary > div {
+        margin: 12px 0;
+        font-size: 12.5px;
+    }
+    .red-summary > p {
+        padding: 10px;
+        font-size: 11.5px;
+    }
+    .red-summary-total {
+        padding-top: 12px;
+    }
+    .red-summary-total strong {
+        font-size: 18px;
+    }
+    .red-summary .red-primary {
+        min-height: 42px;
+        font-size: 13px;
+    }
+    .red-summary small {
+        margin-top: 10px;
+        font-size: 11px;
+    }
+
+    .red-orders {
+        gap: 12px;
+    }
+    .red-order-card {
+        padding: 14px;
+    }
+    .red-order-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 10px;
+    }
+    .red-order-icon .material-symbols-outlined {
+        font-size: 22px;
+    }
+    .red-order-info h3 {
+        font-size: 13.5px;
+    }
+    .red-order-info span {
+        font-size: 11.5px;
+    }
+    .red-order-info small {
+        font-size: 11px;
+    }
+    .red-status {
+        padding: 5px 9px;
+        font-size: 10.5px;
+    }
+    .red-order-bottom {
+        gap: 8px;
+        margin-top: 12px;
+        padding-top: 12px;
+    }
+    .red-order-bottom span {
+        font-size: 11.5px;
+    }
+    .red-order-bottom strong {
+        font-size: 16px;
+    }
+    .red-order-bottom b {
+        font-size: 11.5px;
+    }
+
+    .red-empty {
+        gap: 6px;
+        padding: 34px 16px;
+        border-radius: 12px;
+    }
+    .red-empty > span {
+        width: 58px;
+        height: 58px;
+        padding: 12px;
+        font-size: 30px;
+    }
+    .red-empty h2 {
+        font-size: 17px;
+    }
+    .red-empty p {
+        font-size: 12.5px;
+        line-height: 1.55;
+    }
+
+    .shop-auth {
+        border-radius: 12px;
+    }
+    .shop-auth-aside,
+    .shop-auth-form {
+        gap: 12px;
+        padding: 20px 16px;
+    }
+    .shop-auth-aside h1,
+    .shop-auth-form h1 {
+        margin: 0;
+        font-size: 21px;
+    }
+    .shop-auth-aside > span {
+        width: 38px;
+        height: 38px;
+        font-size: 13px;
+    }
+    .shop-auth-aside p,
+    .shop-auth-form p {
+        font-size: 12.5px;
+    }
+    .red-auth .shop-auth-aside ul {
+        gap: 8px;
+        margin-top: 16px;
+        padding-top: 12px;
+    }
+    .red-auth .shop-auth-aside li {
+        gap: 8px;
+        font-size: 12px;
+    }
+    .red-auth .shop-auth-aside li span {
+        width: 28px;
+        height: 28px;
+    }
+    .shop-auth-form label {
+        font-size: 12.5px;
+    }
+    .shop-auth-form input {
+        height: 42px;
+        font-size: 13px;
+    }
+    .shop-auth-form button {
+        min-height: 44px;
+        font-size: 13px;
+    }
+
+    .sx-head {
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+    .sx-head h1 {
+        font-size: 22px;
+    }
+    .sx-head p {
+        font-size: 12px;
+    }
+    .sx-back {
+        padding: 8px 12px;
+        border-radius: 9px;
+        font-size: 12px;
+    }
+    .sx-steps {
+        gap: 6px;
+        margin-bottom: 16px;
+        font-size: 11px;
+    }
+    .sx-step {
+        gap: 6px;
+    }
+    .sx-step i {
+        width: 23px;
+        height: 23px;
+        font-size: 11px;
+    }
+    .sx-card {
+        border-radius: 12px;
+    }
+    .sx-card-head {
+        padding: 12px 14px;
+    }
+    .sx-card-head h2 {
+        font-size: 15px;
+    }
+    .sx-line {
+        gap: 12px;
+        padding: 12px 14px;
+    }
+    .sx-line-img {
+        width: 60px;
+        height: 60px;
+        border-radius: 10px;
+    }
+    .sx-line-body b {
+        font-size: 13.5px;
+    }
+    .sx-line-body small {
+        font-size: 11.5px;
+    }
+    .sx-qty {
+        width: 62px;
+        height: 33px;
+        font-size: 12px;
+    }
+    .sx-mini {
+        height: 33px;
+        padding: 0 10px;
+        font-size: 11.5px;
+    }
+    .sx-line-total strong {
+        font-size: 14px;
+    }
+    .sx-summary {
+        padding: 16px;
+    }
+    .sx-summary h2 {
+        margin-bottom: 12px;
+        font-size: 15px;
+    }
+    .sx-row {
+        padding: 6px 0;
+        font-size: 12.5px;
+    }
+    .sx-row.total {
+        padding-top: 12px;
+    }
+    .sx-row.total b {
+        font-size: 18px;
+    }
+    .sx-note {
+        margin: 12px 0;
+        padding: 10px;
+        font-size: 11.5px;
+    }
+    .sx-section {
+        gap: 12px;
+        padding: 14px;
+    }
+    .sx-section-title {
+        gap: 10px;
+    }
+    .sx-section-title > span {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+    }
+    .sx-section-title h2 {
+        font-size: 15px;
+    }
+    .sx-section-title p {
+        font-size: 11.5px;
+    }
+    .sx-label {
+        font-size: 12px;
+    }
+    .sx-label .sx-field input {
+        height: 42px;
+    }
+    .sx-label textarea {
+        min-height: 100px;
+        padding: 10px 12px;
+    }
+    .sx-btn {
+        min-height: 38px;
+        padding: 0 14px;
+        font-size: 12px;
+    }
+    .sx-btn-lg {
+        min-height: 44px;
+        font-size: 13px;
+    }
+    .sx-order-items {
+        gap: 10px;
+    }
+    .sx-order-item .sx-line-img {
+        width: 46px;
+        height: 46px;
+        border-radius: 9px;
+    }
+    .sx-order-item b {
+        font-size: 12.5px;
+    }
+    .sx-order-item small {
+        font-size: 11px;
+    }
+    .sx-order-item strong {
+        font-size: 12.5px;
+    }
+
+    .rd-crumb {
+        margin-bottom: 12px;
+        font-size: 11.5px;
+    }
+    .rd-detail {
+        gap: 16px;
+        padding: 12px;
+        border-radius: 14px;
+    }
+    .rd-media {
+        border-radius: 12px;
+    }
+    .rd-info {
+        gap: 10px;
+    }
+    .rd-eyebrow {
+        font-size: 10.5px;
+    }
+    .rd-info h1 {
+        font-size: 22px;
+    }
+    .rd-subtitle {
+        font-size: 12.5px;
+    }
+    .rd-buybox {
+        gap: 9px;
+        padding: 12px;
+        border-radius: 12px;
+    }
+    .rd-price small {
+        font-size: 11px;
+    }
+    .rd-price strong {
+        font-size: 24px;
+    }
+    .rd-buy-form input,
+    .rd-buy-form button,
+    .rd-buy-disabled {
+        height: 42px;
+        border-radius: 10px;
+        font-size: 13px;
+    }
+    .rd-wa {
+        height: 40px;
+        border-radius: 10px;
+        font-size: 12.5px;
+    }
+    .rd-specs {
+        border-radius: 10px;
+    }
+    .rd-specs > div {
+        padding: 10px 12px;
+    }
+    .rd-specs dt {
+        font-size: 10.5px;
+    }
+    .rd-specs dd {
+        font-size: 13px;
+    }
+    .rd-desc h2 {
+        font-size: 15px;
+    }
+    .rd-desc p {
+        font-size: 12.5px;
+        line-height: 1.65;
+    }
+    .rd-notes li {
+        font-size: 11.5px;
+    }
+    .rd-related {
+        margin-top: 22px;
+    }
+    .rd-related > header {
+        margin-bottom: 12px;
+    }
+    .rd-related h2 {
+        font-size: 17px;
+    }
+    .rd-related > header a {
+        font-size: 12px;
+    }
+
+    .pf-main {
+        gap: 12px;
+    }
+    .pf-card {
+        border-radius: 14px;
+    }
+    .pf-section {
+        padding: 16px 14px;
+    }
+    .pf-section-head {
+        gap: 10px;
+    }
+    .pf-section-head > span {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+    }
+    .pf-section-head h2 {
+        font-size: 15px;
+    }
+    .pf-section-head p {
+        font-size: 11.5px;
+    }
+    .pf-grid {
+        gap: 12px;
+    }
+    .pf-info > div {
+        padding: 12px 14px;
+    }
+    .pf-info dt {
+        margin-bottom: 5px;
+        font-size: 10px;
+    }
+    .pf-info dd {
+        font-size: 13px;
+    }
+    .pf-label {
+        font-size: 12px;
+    }
+    .pf-label .sx-field input {
+        height: 42px;
+    }
+    .pf-avatar {
+        width: 78px;
+        height: 78px;
+    }
+    .pf-identity h2 {
+        font-size: 19px;
+    }
+    .pf-cover {
+        height: 92px;
+    }
+    .pf-badge {
+        font-size: 10.5px;
+    }
+    .pf-meta li {
+        font-size: 12px;
+    }
+    .shop-footer {
+        gap: 14px;
+        padding: 20px 14px 82px;
+        font-size: 12px;
+    }
+    .shop-footer b {
+        gap: 9px;
+        font-size: 14px;
+    }
+    .shop-footer b span {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        font-size: 11px;
+    }
+    .shop-mobile-nav {
+        height: 60px;
+    }
+    .shop-mobile-nav a,
+    .shop-mobile-nav button {
+        font-size: 10.5px;
+    }
+    .shop-mobile-nav .material-symbols-outlined {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 600px) {
+    .content {
+        padding: 16px 12px 22px;
+    }
+    .topbar {
+        min-height: 64px;
+        padding: 12px 14px;
+    }
+    .topbar h1 {
+        font-size: 18px;
+    }
+    .topbar p {
+        font-size: 11px;
+    }
+    .admin-sidebar {
+        padding: 14px;
+    }
+    .admin-sidebar nav {
+        gap: 6px;
+    }
+    .admin-sidebar nav a {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+    .dx-hero {
+        gap: 16px;
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
+    .dx-hero h2 {
+        margin: 12px 0 6px;
+        font-size: 24px;
+    }
+    .dx-hero p {
+        font-size: 12.5px;
+        line-height: 1.55;
+    }
+    .dx-hero-actions .btn,
+    .dx-hero-actions .dh-ghost {
+        min-height: 40px;
+        font-size: 12.5px;
+    }
+    .dx-stats {
+        gap: 10px;
+        margin: 12px 0;
+    }
+    .dx-stat {
+        padding: 15px;
+        border-radius: 14px;
+    }
+    .dx-stat b {
+        font-size: 26px;
+    }
+    .dx-stat strong {
+        font-size: 13px;
+    }
+    .dx-stat small {
+        font-size: 11.5px;
+    }
+    .dx-stat-top {
+        margin-bottom: 12px;
+    }
+    .dx-stat-ic {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+    }
+    .dx-flow-head h2 {
+        font-size: 18px;
+    }
+    .dx-steps {
+        gap: 8px;
+    }
+    .dx-steps a {
+        padding: 12px;
+        border-radius: 12px;
+    }
+    .section-head {
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+    .section-head h2 {
+        font-size: 18px;
+    }
+    .section-head p {
+        font-size: 12px;
+    }
+    .panel {
+        padding: 14px;
+        border-radius: 14px;
+    }
+    .pd-card {
+        padding: 14px;
+    }
+    .pd-card-head {
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+    }
+    .pd-card-head > span {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+    }
+    .pd-card-head h3 {
+        font-size: 15px;
+    }
+    .pd-grid {
+        gap: 12px;
+    }
+    .pd-toolbar {
+        gap: 8px;
+        padding: 12px;
+    }
+    .pd-table thead th,
+    .pd-table td {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+    .pd-item {
+        gap: 9px;
+        min-width: 190px;
+    }
+    .pd-item img,
+    .pd-item > span {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+    }
+    .pd-item b {
+        font-size: 13px;
+    }
+}

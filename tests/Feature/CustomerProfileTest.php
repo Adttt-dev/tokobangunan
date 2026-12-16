@@ -28,7 +28,7 @@ class CustomerProfileTest extends TestCase
         $this->assertTrue(Hash::check('password456', $user->fresh()->password));
     }
 
-    public function test_order_page_marks_status_update_as_seen(): void
+    public function test_order_page_shows_status_notification_count_and_marks_updates_as_seen(): void
     {
         $user = User::create([
             'name' => 'Pelanggan', 'email' => 'pelanggan@example.com', 'phone' => '0800',
@@ -41,7 +41,22 @@ class CustomerProfileTest extends TestCase
         ]);
         $order->items()->create(['product_name' => 'Batu Bata', 'price' => 1000, 'quantity' => 10, 'subtotal' => 10000]);
 
-        $this->actingAs($user)->get('/orders')->assertOk()->assertSee('Batu Bata')->assertSee('Notifikasi baru');
+        $this->actingAs($user)->get('/')->assertOk()->assertSee('>1<', false);
+        $this->get('/orders')->assertOk()->assertSee('Batu Bata')->assertSee('Notifikasi baru');
         $this->assertNotNull($order->fresh()->status_seen_at);
+    }
+
+    public function test_admin_dashboard_shows_pending_order_notification_count(): void
+    {
+        Order::create([
+            'order_number' => 'UB2-ADMIN-1', 'customer_name' => 'Pelanggan', 'customer_phone' => '0800',
+            'customer_address' => 'Alamat', 'total_amount' => 10000,
+        ]);
+        Order::create([
+            'order_number' => 'UB2-ADMIN-2', 'customer_name' => 'Pelanggan', 'customer_phone' => '0800',
+            'customer_address' => 'Alamat', 'total_amount' => 10000,
+        ]);
+
+        $this->withSession(['admin_logged_in' => true])->get('/admin/dashboard')->assertOk()->assertSee('Pesanan 2');
     }
 }

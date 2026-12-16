@@ -1,0 +1,999 @@
+/* ==========================================================================
+   shop-polish.css — Usaha Bersama 2
+   Letakkan di: resources/css/sections/shop-polish.css
+   Import PALING AKHIR di resources/css/app.css agar menimpa style lama.
+   Hanya CSS. Tidak menyentuh Blade / logic.
+   Cakupan: layout shop (navbar, footer, tab mobile) + halaman Katalog.
+   ========================================================================== */
+
+:root {
+  --ub-navy-950: #0a1120;
+  --ub-navy-900: #0f1b30;
+  --ub-navy-800: #14274a;
+  --ub-navy-700: #1e3558;
+  --ub-navy-600: #33496b;
+  --ub-navy-500: #5b6e8c;
+  --ub-navy-300: #a9b6cb;
+  --ub-navy-200: #d5dce8;
+  --ub-navy-100: #e8ecf3;
+  --ub-navy-50: #f4f6fa;
+  --ub-gold-700: #8a6a0e;
+  --ub-gold-600: #b08a14;
+  --ub-gold-500: #c9a227;
+  --ub-gold-400: #e0bb45;
+  --ub-gold-100: #fbf3d5;
+  --ub-success: #0e6b3f;
+  --ub-success-bg: #e3f6ec;
+  --ub-warning: #8a5a00;
+  --ub-warning-bg: #fef3d7;
+  --ub-danger: #b4232f;
+  --ub-danger-bg: #fde8ea;
+  --ub-shadow-sm: 0 1px 2px rgba(15, 27, 48, 0.06);
+  --ub-shadow-md: 0 4px 16px rgba(15, 27, 48, 0.08);
+  --ub-shadow-lg: 0 12px 32px rgba(15, 27, 48, 0.12);
+  --ub-container: 1152px;
+  --ub-font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ub-font-body: "Inter", system-ui, sans-serif;
+}
+
+/* ---------- Dasar ---------- */
+.shop-body {
+  background: var(--ub-navy-50);
+  color: var(--ub-navy-900);
+  font-family: var(--ub-font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.shop-body::-webkit-scrollbar {
+  display: none;
+}
+html:has(body.shop-body) {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+html:has(body.shop-body)::-webkit-scrollbar {
+  display: none;
+}
+.shop-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.shop-body :focus-visible {
+  outline: 3px solid rgba(201, 162, 39, 0.45);
+  outline-offset: 2px;
+}
+
+/* ---------- Header / Navbar ---------- */
+.shop-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--ub-navy-950);
+  border-bottom: 1px solid var(--ub-navy-800);
+}
+.shop-header-inner {
+  max-width: var(--ub-container);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.shop-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  text-decoration: none;
+  min-width: 0;
+}
+.shop-brand > span,
+.shop-brand > img {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+}
+.shop-brand > span {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--ub-gold-500), var(--ub-gold-600));
+  color: var(--ub-navy-950);
+  font: 800 17px/1 var(--ub-font-heading);
+  box-shadow: 0 4px 12px rgba(201, 162, 39, 0.35);
+}
+.shop-brand > img {
+  object-fit: cover;
+  background: #fff;
+}
+.shop-brand b {
+  font: 800 16px/1.1 var(--ub-font-heading);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shop-desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.shop-desktop-nav form {
+  margin: 0;
+  display: flex;
+}
+/* semua item (link & tombol Keluar) sama tinggi + sebaris */
+.shop-desktop-nav a,
+.shop-desktop-nav button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 2px;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--ub-navy-300);
+  font: 500 13px/1 var(--ub-font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+.shop-desktop-nav a:hover,
+.shop-desktop-nav button:hover {
+  color: #fff;
+}
+.shop-desktop-nav .material-symbols-outlined {
+  font-size: 20px;
+}
+.shop-desktop-nav a.is-active {
+  color: #fff;
+  font-weight: 600;
+}
+.shop-desktop-nav a.is-active .material-symbols-outlined {
+  color: var(--ub-gold-400);
+}
+.shop-desktop-nav a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ub-gold-500);
+}
+/* badge jumlah keranjang */
+.shop-desktop-nav a i {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--ub-gold-500);
+  color: var(--ub-navy-950);
+  font: 700 11px/1 var(--ub-font-body);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.shop-desktop-nav a.shop-register {
+  padding: 0 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--ub-gold-500), var(--ub-gold-600));
+  color: var(--ub-navy-950);
+  font-weight: 600;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.shop-desktop-nav a.shop-register:hover {
+  color: var(--ub-navy-950);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(201, 162, 39, 0.35);
+}
+
+/* ---------- Konten ---------- */
+.shop-content {
+  flex: 1;
+  width: 100%;
+  max-width: var(--ub-container);
+  margin: 0 auto;
+  padding: 24px 24px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.shop-content > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.shop-flash,
+.shop-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.shop-flash {
+  background: var(--ub-success-bg);
+  color: var(--ub-success);
+  border: 1px solid rgba(14, 107, 63, 0.2);
+}
+.shop-error {
+  background: var(--ub-danger-bg);
+  color: var(--ub-danger);
+  border: 1px solid rgba(180, 35, 47, 0.2);
+}
+
+/* ---------- Hero ---------- */
+.red-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 56px 56px 96px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--ub-navy-900) 0%, var(--ub-navy-800) 100%);
+}
+.red-hero::before {
+  content: "";
+  position: absolute;
+  right: -64px;
+  top: -64px;
+  width: 288px;
+  height: 288px;
+  border-radius: 50%;
+  border: 24px solid rgba(201, 162, 39, 0.1);
+  pointer-events: none;
+}
+.red-hero::after {
+  content: "";
+  position: absolute;
+  right: 12%;
+  bottom: -120px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 162, 39, 0.16), transparent 65%);
+  pointer-events: none;
+}
+.red-hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.red-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(201, 162, 39, 0.15);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  color: var(--ub-gold-400);
+  font: 600 13px/1 var(--ub-font-body);
+}
+.red-pill .material-symbols-outlined {
+  font-size: 16px;
+}
+.red-hero h1 {
+  margin: 0;
+  font: 800 clamp(32px, 5vw, 48px) / 1.1 var(--ub-font-heading);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.red-hero h1 em {
+  font-style: normal;
+  color: var(--ub-gold-400);
+}
+.red-hero-copy > p {
+  margin: 0;
+  max-width: 520px;
+  color: var(--ub-navy-300);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.red-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
+}
+.red-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  color: var(--ub-navy-300);
+  font-size: 13px;
+}
+.red-contact > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.red-contact .material-symbols-outlined {
+  font-size: 16px;
+  color: var(--ub-gold-400);
+}
+
+/* ---------- Tombol ---------- */
+.red-primary,
+.red-dark-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 12px;
+  font: 600 15px/1 var(--ub-font-body);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.red-primary {
+  border: 0;
+  background: linear-gradient(135deg, var(--ub-gold-500), var(--ub-gold-600));
+  color: var(--ub-navy-950);
+}
+.red-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(201, 162, 39, 0.35);
+}
+.red-dark-button {
+  border: 1px solid var(--ub-navy-600);
+  background: rgba(15, 27, 48, 0.6);
+  color: #fff;
+}
+.red-dark-button:hover {
+  border-color: var(--ub-gold-400);
+}
+.red-dark-button .material-symbols-outlined {
+  color: var(--ub-gold-400);
+  font-size: 20px;
+}
+.red-primary .material-symbols-outlined {
+  font-size: 20px;
+}
+
+/* ---------- Pencarian (melayang menimpa hero) ---------- */
+.red-search {
+  position: relative;
+  z-index: 2;
+  margin: -80px 24px 0;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--ub-navy-100);
+  border-radius: 16px;
+  box-shadow: var(--ub-shadow-md);
+}
+.red-search form {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+}
+.red-search label {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.red-search label .material-symbols-outlined {
+  position: absolute;
+  left: 16px;
+  font-size: 22px;
+  color: var(--ub-navy-500);
+  pointer-events: none;
+}
+.red-search input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px 0 46px;
+  border: 1px solid var(--ub-navy-200);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ub-navy-900);
+  font: 400 15px var(--ub-font-body);
+}
+.red-search input::placeholder {
+  color: var(--ub-navy-500);
+}
+.red-search input:focus {
+  outline: none;
+  border-color: var(--ub-gold-500);
+  box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.2);
+}
+.red-search .red-primary {
+  flex: none;
+}
+
+/* ---------- Produk ---------- */
+.red-products {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.red-products > header h2 {
+  margin: 0;
+  font: 700 22px/1.3 var(--ub-font-heading);
+  letter-spacing: -0.01em;
+  color: var(--ub-navy-900);
+}
+.red-products > header p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--ub-navy-500);
+}
+
+.red-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.red-product {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--ub-navy-100);
+  border-radius: 16px;
+  box-shadow: var(--ub-shadow-sm);
+  transition: box-shadow 0.25s ease-out, transform 0.25s ease-out, border-color 0.25s ease-out;
+}
+.red-product:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ub-shadow-md);
+  border-color: var(--ub-navy-200);
+}
+
+/* gambar: rasio seragam 4:3 untuk semua produk */
+.red-product-image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--ub-navy-50);
+}
+.red-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease-out;
+}
+.red-product:hover .red-product-image img {
+  transform: scale(1.04);
+}
+.red-product-image > span {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--ub-navy-100), var(--ub-navy-50));
+  color: var(--ub-navy-300);
+  font: 800 32px var(--ub-font-heading);
+}
+.red-product.is-out .red-product-image img {
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+
+.red-product-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 16px 12px;
+}
+.red-stock {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 20px);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ub-success);
+  box-shadow: 0 1px 4px rgba(15, 27, 48, 0.15);
+  font: 600 12px/1.4 var(--ub-font-body);
+}
+.red-stock i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.red-stock.low {
+  color: var(--ub-warning);
+}
+.red-stock.empty {
+  color: var(--ub-navy-600);
+}
+.red-product-body h3 {
+  margin: 0;
+  font: 600 17px/1.35 var(--ub-font-heading);
+  color: var(--ub-navy-900);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(1.35em * 2);
+}
+.red-product-body p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ub-navy-500);
+}
+.red-product-body strong {
+  margin-top: auto;
+  padding-top: 8px;
+  font: 800 22px/1.2 var(--ub-font-heading);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ub-navy-900);
+}
+.red-product.is-out .red-product-body strong {
+  color: var(--ub-navy-500);
+}
+
+/* form beli: input jumlah + tombol */
+.red-buy {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 8px;
+  margin: 0;
+  padding: 0 16px 16px;
+}
+.red-buy .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.red-buy input {
+  width: 100%;
+  height: 44px;
+  padding: 0 8px;
+  text-align: center;
+  border: 1px solid var(--ub-navy-200);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ub-navy-900);
+  font: 600 14px var(--ub-font-body);
+  font-variant-numeric: tabular-nums;
+}
+.red-buy input:focus {
+  outline: none;
+  border-color: var(--ub-gold-500);
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.2);
+}
+.red-buy button {
+  height: 44px;
+  border: 1px solid var(--ub-navy-200);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ub-navy-900);
+  font: 600 14px var(--ub-font-body);
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.red-buy button:hover:not(:disabled) {
+  background: var(--ub-gold-500);
+  border-color: var(--ub-gold-500);
+  color: var(--ub-navy-950);
+}
+.red-buy button:disabled,
+.red-buy input:disabled {
+  background: var(--ub-navy-100);
+  color: var(--ub-navy-600);
+  cursor: not-allowed;
+}
+
+/* state kosong */
+.red-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 56px 24px;
+  text-align: center;
+  background: #fff;
+  border: 1px dashed var(--ub-navy-200);
+  border-radius: 16px;
+}
+.red-empty .material-symbols-outlined {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--ub-gold-100);
+  color: var(--ub-gold-700);
+  font-size: 36px;
+}
+.red-empty h2 {
+  margin: 8px 0 0;
+  font: 700 20px var(--ub-font-heading);
+}
+.red-empty p {
+  margin: 0;
+  color: var(--ub-navy-500);
+}
+
+/* ---------- Strip kepercayaan ---------- */
+.red-trust {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.red-trust article {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--ub-navy-100);
+  border-radius: 16px;
+  box-shadow: var(--ub-shadow-sm);
+}
+.red-trust article > .material-symbols-outlined {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--ub-gold-100);
+  color: var(--ub-gold-700);
+  font-size: 24px;
+}
+.red-trust h3 {
+  margin: 0 0 4px;
+  font: 600 17px/1.3 var(--ub-font-heading);
+}
+.red-trust p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ub-navy-500);
+}
+
+.red-pagination {
+  display: flex;
+  justify-content: center;
+}
+.red-pagination:empty {
+  display: none;
+}
+
+/* ---------- Footer ---------- */
+.shop-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 32px max(24px, calc((100vw - var(--ub-container)) / 2 + 24px));
+  background: var(--ub-navy-950);
+  border-top: 1px solid var(--ub-navy-800);
+  color: var(--ub-navy-300);
+  font-size: 13px;
+}
+.shop-footer b {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font: 800 16px var(--ub-font-heading);
+}
+.shop-footer b span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--ub-gold-500), var(--ub-gold-600));
+  color: var(--ub-navy-950);
+  font-size: 13px;
+}
+.shop-footer p {
+  margin: 8px 0 0;
+}
+.shop-footer > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.shop-footer a {
+  color: inherit;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.18s ease;
+}
+.shop-footer a:hover {
+  color: var(--ub-gold-400);
+}
+
+/* ---------- Tab bar mobile ---------- */
+.shop-mobile-nav {
+  display: none;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 900px) {
+  .red-trust {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  /* ---- Header: nav desktop disembunyikan (pakai tab bar bawah), logo tidak bertabrakan ----
+     !important dipakai di sini karena style lama memaksa nav tetap tampil di HP */
+  .shop-shell .shop-header .shop-desktop-nav {
+    display: none !important;
+  }
+  .shop-shell .shop-header .shop-header-inner {
+    height: 60px;
+    padding: 0 16px;
+    justify-content: flex-start;
+    overflow: hidden;
+  }
+  .shop-shell .shop-header .shop-brand {
+    flex: 1;
+    min-width: 0;
+    gap: 10px;
+  }
+  .shop-shell .shop-header .shop-brand > span,
+  .shop-shell .shop-header .shop-brand > img {
+    position: static;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+  .shop-shell .shop-header .shop-brand b {
+    display: block !important;
+    min-width: 0;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+  }
+
+  .shop-content {
+    padding: 12px 16px 24px;
+    gap: 20px;
+  }
+
+  /* ---- Hero ringkas ---- */
+  .red-hero {
+    padding: 22px 18px 64px;
+    border-radius: 18px;
+  }
+  .red-hero-copy {
+    gap: 12px;
+  }
+  .red-pill {
+    height: 28px;
+    font-size: 12px;
+  }
+  .red-hero h1 {
+    font-size: clamp(26px, 7.4vw, 32px);
+  }
+  .red-hero-copy > p {
+    font-size: 14px;
+  }
+  .red-hero-actions {
+    width: 100%;
+    gap: 8px;
+  }
+  .red-hero-actions .red-primary,
+  .red-hero-actions .red-dark-button {
+    flex: 1 1 100%;
+    height: 44px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+
+  /* ---- Pencarian: satu baris (input + tombol ikon) ---- */
+  .red-search {
+    margin: -44px 8px 0;
+    padding: 10px;
+    border-radius: 14px;
+  }
+  .red-search form {
+    flex-direction: row;
+    gap: 8px;
+  }
+  .red-search input {
+    height: 44px;
+    font-size: 14px;
+  }
+  .red-search .red-primary {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    gap: 0;
+    font-size: 0; /* sembunyikan teks, ikon tetap tampil */
+  }
+  .red-search .red-primary .material-symbols-outlined {
+    font-size: 22px;
+  }
+
+  /* ---- Produk: kartu pendek & padat ---- */
+  .red-products {
+    gap: 12px;
+  }
+  .red-products > header h2 {
+    font-size: 18px;
+  }
+  .red-products > header p {
+    font-size: 12px;
+  }
+  .red-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .red-product {
+    border-radius: 14px;
+  }
+  .red-stock {
+    top: 8px;
+    left: 8px;
+    padding: 2px 8px;
+    font-size: 11px;
+  }
+  .red-product-body {
+    gap: 2px;
+    padding: 10px 10px 8px;
+  }
+  .red-product-body h3 {
+    min-height: 0;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .red-product-body p {
+    font-size: 12px;
+  }
+  .red-product-body strong {
+    padding-top: 6px;
+    font-size: 16px;
+  }
+  /* input jumlah + tombol tetap SATU baris */
+  .red-buy {
+    grid-template-columns: 44px 1fr;
+    gap: 6px;
+    padding: 0 10px 10px;
+  }
+  .red-buy input,
+  .red-buy button {
+    height: 38px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+  .red-buy input {
+    padding: 0 4px;
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  .red-buy input::-webkit-outer-spin-button,
+  .red-buy input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* ---- Strip kepercayaan: geser horizontal, tidak memakan tinggi ---- */
+  .red-trust {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 80%;
+    gap: 10px;
+    margin: 0 -16px;
+    padding: 2px 16px 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+    scrollbar-width: none;
+  }
+  .red-trust::-webkit-scrollbar {
+    display: none;
+  }
+  .red-trust article {
+    scroll-snap-align: start;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 14px;
+  }
+  .red-trust article > .material-symbols-outlined {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 22px;
+  }
+  .red-trust h3 {
+    font-size: 15px;
+  }
+  .red-trust p {
+    font-size: 12px;
+  }
+
+  .shop-footer {
+    padding: 24px 16px 96px;
+  }
+
+  /* ---- Tab bar bawah ---- */
+  .shop-mobile-nav {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    height: 64px;
+    background: var(--ub-navy-950);
+    border-top: 1px solid var(--ub-navy-800);
+  }
+  .shop-mobile-nav form {
+    display: contents;
+  }
+  .shop-mobile-nav a,
+  .shop-mobile-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ub-navy-300);
+    font: 600 11px/1.2 var(--ub-font-body);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .shop-mobile-nav .material-symbols-outlined {
+    font-size: 22px;
+  }
+  .shop-mobile-nav a.is-active {
+    color: var(--ub-gold-400);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-body *,
+  .shop-body *::before,
+  .shop-body *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

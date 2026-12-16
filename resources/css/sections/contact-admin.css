@@ -1,0 +1,264 @@
+/* =====================================================
+   KONTAK TOKO (ADMIN) REDESIGN — tempel di PALING BAWAH app.css
+   Tema navy + gold tetap. Class baru berawalan "ct-".
+   (memakai .ic, .ic-sm, .sx-field dari blok redesign sebelumnya)
+   ===================================================== */
+
+.ct-btn { gap: 8px; }
+.ct-btn-lg { min-height: 46px; padding: 0 22px; }
+
+/* ---------- Hero ---------- */
+.ct-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    padding: clamp(24px, 4vw, 36px) clamp(24px, 4vw, 40px);
+    border-radius: 20px;
+    background: linear-gradient(115deg, #0e1d32, #1b385b);
+    box-shadow: var(--shadow);
+    color: #fff;
+}
+.ct-hero:after {
+    content: "";
+    position: absolute;
+    right: -70px;
+    top: -120px;
+    width: 320px;
+    height: 320px;
+    border: 50px solid rgba(201, 162, 39, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.ct-hero > * { position: relative; z-index: 1; }
+.ct-hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid rgba(231, 203, 109, 0.35);
+    border-radius: 99px;
+    background: rgba(201, 162, 39, 0.12);
+    color: #f0d469;
+    font-size: 12px;
+    font-weight: 750;
+}
+.ct-hero h3 {
+    max-width: 520px;
+    margin: 14px 0 8px;
+    font-size: clamp(21px, 3.2vw, 29px);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+.ct-hero p {
+    max-width: 460px;
+    margin: 0;
+    color: #d3dfed;
+    font-size: 14px;
+    line-height: 1.65;
+}
+.ct-hero-score { display: grid; justify-items: center; gap: 10px; flex: 0 0 auto; }
+.ct-hero-score small { color: #c3d0e0; font-size: 12px; font-weight: 650; }
+.ct-ring {
+    --p: 0;
+    display: grid;
+    place-items: center;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background:
+        radial-gradient(closest-side, #14243c 78%, transparent 80% 100%),
+        conic-gradient(#e2c34c calc(var(--p) * 1%), rgba(255, 255, 255, 0.14) 0);
+}
+.ct-ring b { font-size: 24px; letter-spacing: -0.03em; color: #f4d770; }
+
+/* ---------- Kartu kanal ---------- */
+.ct-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+.ct-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(15, 27, 45, 0.035);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.ct-card:hover {
+    transform: translateY(-3px);
+    border-color: #e3d49a;
+    box-shadow: 0 14px 30px rgba(13, 30, 55, 0.1);
+}
+.ct-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+.ct-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--gold-soft);
+    color: #8c6c0c;
+}
+.ct-icon .ic { width: 21px; height: 21px; }
+.ct-state {
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: #e7f7ef;
+    color: #14764d;
+    font-size: 11px;
+    font-weight: 800;
+}
+.ct-label {
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.ct-value {
+    font-size: 16px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+}
+.ct-text {
+    margin: 0;
+    color: #3c4e65;
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.7;
+}
+.ct-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fafbfd;
+    color: #8d6c0c;
+    font-size: 12.5px;
+    font-weight: 800;
+    transition: 0.16s ease;
+}
+.ct-value + .ct-action,
+.ct-text + .ct-action { margin-top: 18px; }
+.ct-action:hover { border-color: #d8bd55; background: var(--gold-soft); }
+.ct-action:focus-visible { outline: 3px solid rgba(201, 162, 39, 0.4); outline-offset: 2px; }
+
+.ct-card.is-empty { background: #fcfcfd; border-style: dashed; border-color: #cfd7e2; box-shadow: none; }
+.ct-card.is-empty:hover { transform: none; box-shadow: none; border-color: #cfd7e2; }
+.ct-card.is-empty .ct-icon { background: #eef1f5; color: #94a1b3; }
+.ct-card.is-empty .ct-state { background: #eef1f5; color: #7b889b; }
+.ct-card.is-empty .ct-value { color: #a0aabb; font-weight: 500; font-style: italic; }
+
+.ct-address { grid-column: 1 / -1; }
+
+/* ---------- Form edit ---------- */
+.ct-form { display: grid; gap: 18px; max-width: 920px; }
+.ct-edit-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 16px;
+    border: 1px solid #eadfb0;
+    border-radius: 13px;
+    background: #fffbeb;
+    color: #6e5a14;
+    font-size: 13px;
+    line-height: 1.55;
+}
+.ct-edit-banner .ic { margin-top: 1px; color: #a8820f; }
+.ct-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid #f3c3c6;
+    border-radius: 11px;
+    background: #feebea;
+    color: #b0393f;
+    font-size: 13px;
+    font-weight: 600;
+}
+.ct-panel {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(15, 27, 45, 0.035);
+}
+.ct-panel-head {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+}
+.ct-panel-head > span {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    border-radius: 12px;
+    background: var(--gold-soft);
+    color: #8c6c0c;
+}
+.ct-panel-head h3 { margin: 0; font-size: 16.5px; letter-spacing: -0.02em; }
+.ct-panel-head p { margin: 3px 0 0; color: var(--muted); font-size: 12.5px; }
+.ct-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+.ct-span { grid-column: 1 / -1; }
+.ct-label-f {
+    display: grid;
+    gap: 8px;
+    color: #2b3e59;
+    font-size: 13px;
+    font-weight: 760;
+}
+.ct-label-f .sx-field input { height: 46px; }
+.ct-label-f textarea { min-height: 120px; padding: 12px 14px; background: #f8fafc; line-height: 1.6; }
+.ct-label-f textarea:focus { background: #fff; }
+.ct-hint { color: var(--muted); font-size: 12px; font-weight: 500; }
+.ct-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+    .ct-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .ct-hero { flex-direction: column; align-items: flex-start; }
+    .ct-hero-score { justify-items: start; grid-auto-flow: column; align-items: center; gap: 14px; }
+    .ct-ring { width: 80px; height: 80px; }
+    .ct-ring b { font-size: 19px; }
+    .ct-grid, .ct-fields { grid-template-columns: 1fr; }
+    .ct-panel { padding: 18px 16px; }
+    .ct-actions { flex-direction: column-reverse; }
+    .ct-actions .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ct-card, .ct-action { transition: none; }
+}
+
+

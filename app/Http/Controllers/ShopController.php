@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\StoreContact;
@@ -13,15 +14,49 @@ class ShopController extends Controller
 {
     public function catalog(Request $request)
     {
+        $activeCategory = null;
+        if ($request->filled('category')) {
+            $activeCategory = Category::where('slug', $request->category)->where('is_active', true)->first();
+        }
+
         $products = Product::query()
+            ->with('category')
             ->where('is_active', true)
-            ->when($request->filled('search'), fn ($query) => $query->where('name', 'like', '%'.$request->search.'%'))
+            ->when($activeCategory, fn ($query) => $query->where('category_id', $activeCategory->id))
+            ->when($request->filled('search'), fn ($query) => $query->where(function ($query) use ($request) {
+                $term = '%'.$request->search.'%';
+                $query->where('name', 'like', $term)
+                    ->orWhere('brand', 'like', $term)
+                    ->orWhere('specification', 'like', $term);
+            }))
             ->latest()
             ->paginate(12)
             ->withQueryString();
 
         return view('shop.catalog', [
             'products' => $products,
+            'categories' => Category::where('is_active', true)->withCount(['products' => fn ($query) => $query->where('is_active', true)])->orderBy('name')->get(),
+            'activeCategory' => $activeCategory,
+            'contact' => StoreContact::first(),
+        ]);
+    }
+
+    public function showProduct(Product $product)
+    {
+        abort_unless($product->is_active, 404);
+
+        $related = Product::query()
+            ->with('category')
+            ->where('is_active', true)
+            ->where('id', '!=', $product->id)
+            ->when($product->category_id, fn ($query) => $query->where('category_id', $product->category_id))
+            ->latest()
+            ->take(4)
+            ->get();
+
+        return view('shop.product', [
+            'product' => $product->load('category'),
+            'related' => $related,
             'contact' => StoreContact::first(),
         ]);
     }

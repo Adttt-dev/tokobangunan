@@ -1,0 +1,423 @@
+.od-panel,
+.pd-panel {
+    border-radius: 14px;
+}
+
+.od-panel-head,
+.pd-toolbar {
+    padding: 12px 16px;
+}
+
+.od-panel-head b {
+    font-size: 14.5px;
+}
+
+.od-panel-head span,
+.pd-count {
+    font-size: 11.5px;
+}
+
+.section-head {
+    margin-bottom: 16px;
+}
+
+.od-chips {
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.od-chip {
+    gap: 6px;
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+.pd-search {
+    gap: 6px;
+}
+
+.pd-search .sx-field input,
+.pd-search .btn,
+.pd-select {
+    height: 38px;
+    min-height: 38px;
+    font-size: 12px;
+}
+
+.pd-reset {
+    font-size: 12px;
+}
+
+.od-table,
+.pd-table {
+    width: 100%;
+    table-layout: auto;
+}
+
+.od-table {
+    min-width: 660px;
+}
+
+.pd-table-products {
+    min-width: 660px;
+}
+
+.pd-table-categories {
+    min-width: 520px;
+}
+
+.od-table thead th,
+.pd-table thead th {
+    padding: 9px 12px;
+    color: #8490a1;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+}
+
+.od-table td,
+.pd-table td {
+    padding: 10px 12px;
+    font-size: 12.5px;
+}
+
+.od-product {
+    gap: 10px;
+    min-width: 200px;
+}
+
+.od-product img,
+.od-product > span {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+.od-product div {
+    gap: 2px;
+}
+
+.od-product b {
+    font-size: 13px;
+}
+
+.od-product small {
+    font-size: 11.5px;
+}
+
+.od-product em {
+    font-size: 10.5px;
+}
+
+.od-time {
+    margin-left: 5px;
+    color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.od-customer {
+    gap: 8px;
+}
+
+.od-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 11.5px;
+}
+
+.od-customer b {
+    font-size: 12.5px;
+}
+
+.od-customer small {
+    font-size: 11px;
+}
+
+.od-total {
+    font-size: 12.5px;
+}
+
+.od-badge {
+    gap: 5px;
+    padding: 4px 9px;
+    font-size: 10.5px;
+}
+
+.od-detail {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 11.5px;
+    border-radius: 8px;
+}
+
+.pd-item {
+    gap: 10px;
+    min-width: 0;
+}
+
+.pd-item img,
+.pd-item > span {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+}
+
+.pd-item b {
+    font-size: 13px;
+}
+
+.pd-item small {
+    overflow: hidden;
+    font-size: 11.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pd-price {
+    font-size: 12.5px;
+}
+
+.pd-stock-cell {
+    gap: 5px;
+    min-width: 0;
+}
+
+.pd-stock {
+    font-size: 12px;
+}
+
+.pd-stock-tools {
+    gap: 4px;
+    flex-wrap: nowrap;
+}
+
+.pd-stock-inline {
+    gap: 4px;
+}
+
+.pd-stock-inline input {
+    width: 52px;
+    height: 28px;
+    font-size: 11.5px;
+}
+
+.pd-stock-save,
+.pd-stock-toggle {
+    height: 28px;
+    padding: 0 7px;
+    border-radius: 7px;
+    font-size: 10.5px;
+}
+
+.pd-actions {
+    gap: 5px;
+}
+
+.pd-edit,
+.pd-del {
+    height: 30px;
+    padding: 0 9px;
+    border-radius: 8px;
+    font-size: 11.5px;
+}
+
+.pd-cat-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    font-size: 11.5px;
+}
+
+.pd-count-link {
+    height: 27px;
+    padding: 0 9px;
+    font-size: 11.5px;
+}
+
+.od-empty {
+    gap: 4px;
+    padding: 32px 14px;
+}
+
+.od-empty div {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 4px;
+}
+
+.od-empty .ic {
+    width: 24px;
+    height: 24px;
+}
+
+.od-empty b {
+    font-size: 14.5px;
+}
+
+.od-empty p {
+    font-size: 12.5px;
+}
+
+.od-pagination {
+    padding: 0 16px;
+}
+
+.od-pagination:not(:empty) {
+    padding-top: 12px;
+    padding-bottom: 14px;
+}
+
+@media (max-width: 760px) {
+    .od-panel .table-wrap,
+    .pd-panel .table-wrap {
+        overflow: visible;
+    }
+
+    .od-panel .table-wrap table,
+    .pd-panel .table-wrap table {
+        min-width: 0;
+    }
+
+    .od-table,
+    .pd-table {
+        display: block;
+        min-width: 0;
+    }
+
+    .od-table thead,
+    .pd-table thead {
+        display: none;
+    }
+
+    .od-table tbody,
+    .pd-table tbody {
+        display: grid;
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .od-table tbody tr,
+    .pd-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 12px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    .od-table tbody tr:hover,
+    .pd-table tbody tr:hover {
+        background: #fff;
+    }
+
+    .od-table td,
+    .pd-table td {
+        display: block;
+        padding: 0;
+        border: 0;
+        font-size: 12px;
+    }
+
+    .od-table td[data-label]::before,
+    .pd-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 3px;
+        color: var(--muted);
+        font-size: 9.5px;
+        font-weight: 850;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .od-table td:first-child,
+    .pd-table td:first-child {
+        grid-column: 1 / -1;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .od-table td:first-child::before,
+    .pd-table td:first-child::before {
+        display: none;
+    }
+
+    .od-table td:nth-child(2) {
+        grid-column: 1 / -1;
+    }
+
+    .od-table td:nth-child(5) {
+        grid-column: 1 / -1;
+    }
+
+    .pd-table-products td:nth-child(4),
+    .pd-table-products td:nth-child(5),
+    .pd-table-categories td:nth-child(4) {
+        grid-column: 1 / -1;
+    }
+
+    .od-product {
+        min-width: 0;
+    }
+
+    .od-product img,
+    .od-product > span {
+        width: 44px;
+        height: 44px;
+    }
+
+    .od-time {
+        display: block;
+        margin: 3px 0 0;
+    }
+
+    .od-detail {
+        width: 100%;
+        justify-content: center;
+        height: 34px;
+        font-size: 12px;
+    }
+
+    .pd-stock-tools {
+        flex-wrap: wrap;
+    }
+
+    .pd-stock-inline {
+        flex: 1;
+    }
+
+    .pd-stock-inline input {
+        flex: 1;
+        width: auto;
+    }
+
+    .pd-actions {
+        justify-content: flex-end;
+    }
+
+    .pd-edit,
+    .pd-del {
+        height: 32px;
+        padding: 0 11px;
+        font-size: 12px;
+    }
+
+    .od-table tbody tr:has(td[colspan]),
+    .pd-table tbody tr:has(td[colspan]) {
+        display: block;
+        padding: 0;
+        border: 0;
+    }
+
+    .od-table tbody tr:has(td[colspan]) td,
+    .pd-table tbody tr:has(td[colspan]) td {
+        display: block;
+        grid-column: 1 / -1;
+        padding: 0;
+        border: 0;
+    }
+}

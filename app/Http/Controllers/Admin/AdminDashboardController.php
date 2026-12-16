@@ -15,7 +15,7 @@ class AdminDashboardController extends Controller
         return view('admin.dashboard', [
             'productCount' => Product::count(),
             'categoryCount' => Category::count(),
-            'galleryCount' => Gallery::count(),
+            'outOfStockCount' => Product::where('stock', '<', 1)->count(),
             'pendingOrderCount' => Order::where('status', 'menunggu')->count(),
         ]);
     }

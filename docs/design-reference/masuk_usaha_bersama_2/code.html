@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — Usaha Bersama 2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-950': '#0A1120',
+        'navy-900': '#0F1B30',
+        'navy-800': '#14274A',
+        'navy-700': '#1E3558',
+        'navy-600': '#33496B',
+        'navy-500': '#5B6E8C',
+        'navy-300': '#A9B6CB',
+        'navy-200': '#D5DCE8',
+        'navy-100': '#E8ECF3',
+        'navy-50': '#F4F6FA',
+        'gold-700': '#8A6A0E',
+        'gold-600': '#B08A14',
+        'gold-500': '#C9A227',
+        'gold-400': '#E0BB45',
+        'gold-100': '#FBF3D5',
+        'accent': '#C9A227',
+        'on-accent': '#0A1120',
+        'success': '#0E6B3F',
+        'on-success': '#FFFFFF',
+        'success-bg': '#E3F6EC',
+        'on-success-bg': '#0E6B3F',
+        'danger': '#B4232F',
+        'on-danger': '#FFFFFF',
+        'danger-bg': '#FDE8EA',
+        'on-danger-bg': '#B4232F',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'warning-bg': '#FEF3D7',
+        'on-warning-bg': '#8A5A00',
+        'info': '#1D4F9C',
+        'on-info': '#FFFFFF',
+        'info-bg': '#E5EEFB',
+        'on-info-bg': '#1D4F9C',
+        'primary': '#0F1B30',
+        'on-primary': '#FFFFFF',
+        'secondary': '#14274A',
+        'on-secondary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F1B30',
+        'surface-variant': '#E8ECF3',
+        'on-surface-variant': '#33496B',
+        'background': '#F4F6FA',
+        'on-background': '#0F1B30',
+        'outline': '#D5DCE8',
+        'text-muted': '#5B6E8C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-5': '24px',
+        'space-6': '32px',
+        'space-7': '48px',
+        'space-8': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'h1': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'h2': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'h3': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'overline': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['48px', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-mobile': ['32px', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'h1': ['32px', { lineHeight: '1.2', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'h1-mobile': ['26px', { lineHeight: '1.2', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'h2': ['22px', { lineHeight: '1.3', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'h3': ['17px', { lineHeight: '1.4', letterSpacing: '0em', fontWeight: '600' }],
+        'body': ['15px', { lineHeight: '1.6', letterSpacing: '0em', fontWeight: '400' }],
+        'small': ['13px', { lineHeight: '1.5', letterSpacing: '0em', fontWeight: '500' }],
+        'overline': ['12px', { lineHeight: '1.2', letterSpacing: '0.12em', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'button-press': '180ms',
+        'card-hover': '250ms',
+        'cart-feedback': '400ms',
+        'page-enter': '300ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'card-hover': '0ms',
+        'cart-feedback': '0ms',
+        'page-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease',
+        'card-hover': 'ease-out',
+        'cart-feedback': 'cubic-bezier(0.2, 0, 0, 1)',
+        'page-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col pb-24 md:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navbar (Guest / Auth Shell) -->
+    <header class="sticky top-0 z-40 bg-navy-950 border-b border-navy-800">
+      <div class="max-w-6xl mx-auto px-space-4 md:px-space-5 h-16 md:h-[72px] flex items-center justify-between gap-space-4">
+        <a href="../katalog/Katalog.html" class="flex items-center gap-space-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 rounded-md">
+          <span class="w-10 h-10 rounded-md bg-gradient-to-br from-gold-500 to-gold-600 text-on-accent font-display text-h3 font-extrabold flex items-center justify-center shadow-md">UB</span>
+          <span class="font-display text-h3 font-extrabold text-on-primary tracking-wide">USAHA BERSAMA 2</span>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-space-6">
+          <a href="../katalog/Katalog.html" class="inline-flex items-center gap-space-2 py-space-2 text-navy-300 hover:text-on-primary transition-colors duration-button-press font-small text-small font-medium">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">storefront</span>
+            <span data-design-text-token="small">Katalog</span>
+          </a>
+          <a href="../keranjang/Keranjang.html" class="inline-flex items-center gap-space-2 py-space-2 text-navy-300 hover:text-on-primary transition-colors duration-button-press font-small text-small font-medium">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">shopping_cart</span>
+            <span data-design-text-token="small">Keranjang</span>
+          </a>
+          <a href="../masuk/Masuk.html" aria-current="page" class="inline-flex items-center gap-space-2 py-space-2 text-on-primary border-b-2 border-gold-500 font-small text-small font-semibold">
+            <span class="material-symbols-outlined text-lg text-gold-400" aria-hidden="true">login</span>
+            <span data-design-text-token="small">Masuk</span>
+          </a>
+          <a href="#daftar" class="inline-flex items-center justify-center h-10 px-space-4 rounded-md bg-gradient-to-br from-gold-500 to-gold-600 text-on-accent font-small text-small font-semibold transition-transform duration-button-press hover:-translate-y-0.5">
+            <span data-design-text-token="small">Daftar</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content: Centered Split Auth Card -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-space-4 md:px-space-5 py-space-6 md:py-space-7 flex items-center justify-center">
+      <section aria-label="Masuk ke Akun" class="w-full max-w-4xl bg-surface rounded-xl border border-navy-100 shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+        <!-- Left Brand Panel -->
+        <div class="lg:col-span-5 relative overflow-hidden bg-gradient-to-br from-navy-900 to-navy-800 p-space-6 md:p-space-7 text-on-primary flex flex-col justify-between gap-space-6">
+          <div class="pointer-events-none absolute -right-16 -bottom-16 w-64 h-64 rounded-full border-[20px] border-gold-500/10" aria-hidden="true"></div>
+
+          <div class="relative z-10 flex flex-col items-start gap-space-4">
+            <span class="inline-flex items-center gap-space-2 h-8 px-space-3 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-400 font-small text-small font-semibold">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="small">Toko bahan bangunan</span>
+            </span>
+
+            <h1 data-design-text-token="h1" class="font-h1 text-h1-mobile md:text-h1 text-on-primary text-balance">
+              Belanja proyek lebih <span class="text-gold-400">cepat &amp; rapi.</span>
+            </h1>
+
+            <p data-design-text-token="body" class="font-body text-body text-navy-300 text-pretty">
+              Masuk untuk berbelanja, memantau pesanan, atau mengelola toko sesuai peran akun Anda.
+            </p>
+          </div>
+
+          <ul class="relative z-10 flex flex-col gap-space-3 pt-space-4 border-t border-navy-700">
+            <li class="flex items-center gap-space-3">
+              <span class="w-8 h-8 rounded-sm bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">storefront</span>
+              </span>
+              <span data-design-text-token="small" class="font-small text-small text-navy-200">Pesan dari HP, ambil kapan saja di toko</span>
+            </li>
+            <li class="flex items-center gap-space-3">
+              <span class="w-8 h-8 rounded-sm bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">notifications_active</span>
+              </span>
+              <span data-design-text-token="small" class="font-small text-small text-navy-200">Pantau status pesanan secara real-time</span>
+            </li>
+            <li class="flex items-center gap-space-3">
+              <span class="w-8 h-8 rounded-sm bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">payments</span>
+              </span>
+              <span data-design-text-token="small" class="font-small text-small text-navy-200">Bayar langsung di kasir tanpa biaya admin</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Login Form Panel -->
+        <div class="lg:col-span-7 p-space-6 md:p-space-7 flex flex-col justify-center gap-space-5">
+          <div>
+            <p data-design-text-token="overline" class="font-overline text-overline uppercase text-gold-700 mb-space-1">AKUN PELANGGAN</p>
+            <h2 data-design-text-token="h2" class="font-h2 text-h2 text-on-surface">Masuk</h2>
+            <p data-design-text-token="body" class="font-body text-body text-text-muted mt-space-1">Gunakan email dan password akun Anda.</p>
+          </div>
+
+          <form onsubmit="return false;" class="flex flex-col gap-space-4">
+            <!-- Email -->
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-space-2">
+              <span data-design-text-token="small" class="font-small text-small font-semibold text-on-surface">Email</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-space-4 text-xl text-text-muted pointer-events-none">mail</span>
+                <input type="email" autocomplete="email" inputmode="email" placeholder="nama@email.com" required class="w-full h-12 pl-11 pr-space-4 rounded-md border border-outline bg-surface font-body text-body text-on-surface placeholder:text-text-muted focus:border-gold-500 focus:ring-4 focus:ring-gold-500/20 focus:outline-none">
+              </div>
+            </label>
+
+            <!-- Password -->
+            <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-space-2">
+              <span data-design-text-token="small" class="font-small text-small font-semibold text-on-surface">Password</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-space-4 text-xl text-text-muted pointer-events-none">lock</span>
+                <input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan password" required class="w-full h-12 pl-11 pr-12 rounded-md border border-outline bg-surface font-body text-body text-on-surface placeholder:text-text-muted focus:border-gold-500 focus:ring-4 focus:ring-gold-500/20 focus:outline-none">
+                <button id="toggle-pw" type="button" aria-label="Tampilkan password" class="absolute right-space-2 w-10 h-10 rounded-sm flex items-center justify-center text-text-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500">
+                  <span id="toggle-pw-icon" class="material-symbols-outlined text-xl" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <!-- Remember me & Forgot Password -->
+            <div class="flex items-center justify-between gap-space-3">
+              <label class="inline-flex items-center gap-space-2 cursor-pointer">
+                <input type="checkbox" class="w-4 h-4 rounded border-outline text-navy-900 focus:ring-gold-500">
+                <span data-design-text-token="small" class="font-small text-small text-on-surface">Ingat saya</span>
+              </label>
+              <a href="#lupa-password" class="font-small text-small font-semibold text-gold-700 hover:underline">Lupa password?</a>
+            </div>
+
+            <!-- Submit Button -->
+            <!-- COMPONENT: button-primary -->
+            <button type="submit" onclick="window.location.href=&#39;../katalog/Katalog.html&#39;" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-space-2 w-full h-12 rounded-md bg-gradient-to-br from-gold-500 to-gold-600 text-on-accent font-semibold transition-transform duration-button-press ease-button-press hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-500/40">
+              <span data-design-text-token="body" class="font-body text-body font-semibold text-on-accent">Masuk</span>
+              <span class="material-symbols-outlined text-lg text-on-accent" aria-hidden="true">arrow_forward</span>
+            </button>
+          </form>
+
+          <p class="text-center font-small text-small text-text-muted pt-space-2 border-t border-navy-100">
+            Belum punya akun?
+            <a href="#daftar" class="font-semibold text-gold-700 hover:underline ml-1">Daftar pelanggan</a>
+          </p>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Footer (Identical Shell) -->
+    <footer class="bg-navy-950 text-navy-300 border-t border-navy-800 pb-20 md:pb-0">
+      <div class="max-w-6xl mx-auto px-space-4 md:px-space-5 py-space-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-space-5">
+        <div class="flex flex-col gap-space-2">
+          <div class="flex items-center gap-space-3">
+            <span class="w-8 h-8 rounded-sm bg-gradient-to-br from-gold-500 to-gold-600 text-on-accent font-display text-small font-extrabold flex items-center justify-center">UB</span>
+            <span class="font-display text-h3 font-extrabold text-on-primary">USAHA BERSAMA 2</span>
+          </div>
+          <p data-design-text-token="small" class="font-small text-small text-navy-300">Jl. DI Panjaitan, Plaju, Palembang · Senin–Sabtu, 07.30–17.00 WIB</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-space-5 font-small text-small">
+          <a href="https://wa.me/628388239399" class="hover:text-gold-400 transition-colors tabular-nums">WhatsApp: 0838-8239-399</a>
+          <a href="tel:071182829292" class="hover:text-gold-400 transition-colors tabular-nums">Tel: 0711-8282-9292</a>
+          <span>© 2026 Usaha Bersama 2</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav aria-label="Navigasi Mobile" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-navy-950 border-t border-navy-800 grid grid-cols-4 h-16">
+      <a href="../katalog/Katalog.html" class="flex flex-col items-center justify-center gap-1 text-navy-300">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">storefront</span>
+        <span data-design-text-token="overline" class="font-overline text-overline">Katalog</span>
+      </a>
+      <a href="../keranjang/Keranjang.html" class="flex flex-col items-center justify-center gap-1 text-navy-300">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">shopping_cart</span>
+        <span data-design-text-token="overline" class="font-overline text-overline">Keranjang</span>
+      </a>
+      <a href="../pesanan-saya/PesananSaya.html" class="flex flex-col items-center justify-center gap-1 text-navy-300">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">inventory_2</span>
+        <span data-design-text-token="overline" class="font-overline text-overline">Pesanan</span>
+      </a>
+      <a href="../masuk/Masuk.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 text-gold-400">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">login</span>
+        <span data-design-text-token="overline" class="font-overline text-overline">Masuk</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const pw = document.getElementById('login-password');
+      const btn = document.getElementById('toggle-pw');
+      const icon = document.getElementById('toggle-pw-icon');
+      if (btn && pw && icon) {
+        btn.addEventListener('click', () => {
+          const isHidden = pw.type === 'password';
+          pw.type = isHidden ? 'text' : 'password';
+          icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+          btn.setAttribute('aria-label', isHidden ? 'Sembunyikan password' : 'Tampilkan password');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

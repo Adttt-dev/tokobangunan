@@ -8,7 +8,10 @@
 </head>
 <body class="admin-body">
     <div class="admin-shell">
-        <aside class="admin-sidebar">
+        <aside class="admin-sidebar" id="adminSidebar">
+            <button type="button" class="admin-sidebar-close" id="adminSidebarClose" aria-label="Tutup menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+            </button>
             <a class="brand" href="{{ route('admin.dashboard') }}">
                 <span class="brand-mark">
                     @if ($storeProfile?->logo)
@@ -33,6 +36,13 @@
                     </svg>
                     Dashboard
                 </a>
+                <a class="{{ request()->routeIs('admin.categories.*') ? 'active' : '' }}" href="{{ route('admin.categories.index') }}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m4 7 8-4 8 4-8 4-8-4Z"/>
+                        <path d="m4 12 8 4 8-4M4 17l8 4 8-4"/>
+                    </svg>
+                    Kategori
+                </a>
                 <a class="{{ request()->routeIs('admin.products.*') ? 'active' : '' }}" href="{{ route('admin.products.index') }}">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="m4 7 8-4 8 4-8 4-8-4Z"/>
@@ -46,6 +56,7 @@
                         <path d="M8 7h8M8 11h8M8 15h4"/>
                     </svg>
                     Pesanan
+                    @if ($pendingOrderNotificationCount > 0)<span class="admin-nav-badge">{{ $pendingOrderNotificationCount }}</span>@endif
                 </a>
                 <a class="{{ request()->routeIs('admin.contact.*') ? 'active' : '' }}" href="{{ route('admin.contact.edit') }}">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -67,11 +78,18 @@
             </form>
         </aside>
 
+        <div class="admin-sidebar-backdrop" id="adminSidebarBackdrop" aria-hidden="true"></div>
+
         <section class="admin-main">
             <header class="topbar">
-                <div>
-                    <p>Panel pengelolaan</p>
-                    <h1>@yield('page-title', 'Dashboard')</h1>
+                <div class="topbar-left">
+                    <button type="button" class="admin-menu-toggle" id="adminMenuToggle" aria-label="Buka menu" aria-controls="adminSidebar" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+                    </button>
+                    <div>
+                        <p>Panel pengelolaan</p>
+                        <h1>@yield('page-title', 'Dashboard')</h1>
+                    </div>
                 </div>
                 <details class="user-menu">
                     <summary><span>AD</span> Administrator</summary>
@@ -90,5 +108,45 @@
             </main>
         </section>
     </div>
+
+    <script>
+        (function () {
+            const sidebar = document.getElementById('adminSidebar');
+            const toggle = document.getElementById('adminMenuToggle');
+            const close = document.getElementById('adminSidebarClose');
+            const backdrop = document.getElementById('adminSidebarBackdrop');
+
+            if (!sidebar || !toggle) return;
+
+            const openMenu = () => {
+                sidebar.classList.add('is-open');
+                backdrop?.classList.add('is-open');
+                document.body.classList.add('admin-drawer-open');
+                toggle.setAttribute('aria-expanded', 'true');
+            };
+
+            const closeMenu = () => {
+                sidebar.classList.remove('is-open');
+                backdrop?.classList.remove('is-open');
+                document.body.classList.remove('admin-drawer-open');
+                toggle.setAttribute('aria-expanded', 'false');
+            };
+
+            toggle.addEventListener('click', openMenu);
+            close?.addEventListener('click', closeMenu);
+            backdrop?.addEventListener('click', closeMenu);
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') closeMenu();
+            });
+            window.addEventListener('resize', function () {
+                if (window.innerWidth > 820) closeMenu();
+            });
+            sidebar.querySelectorAll('nav a').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    if (window.matchMedia('(max-width: 820px)').matches) closeMenu();
+                });
+            });
+        })();
+    </script>
 </body>
 </html>

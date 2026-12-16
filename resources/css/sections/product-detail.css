@@ -1,0 +1,378 @@
+/* =====================================================
+   Detail produk (rd-*) + filter kategori katalog
+   ===================================================== */
+
+/* ---------- Filter kategori ---------- */
+.red-cat-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding-bottom: 2px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+.red-cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--ub-navy-200);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ub-navy-700);
+    font: 600 12.5px var(--ub-font-body);
+    white-space: nowrap;
+    transition: 0.16s ease;
+}
+.red-cat:hover {
+    border-color: var(--ub-gold-500);
+}
+.red-cat .material-symbols-outlined {
+    font-size: 17px;
+}
+.red-cat small {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ub-navy-500);
+}
+.red-cat.is-active {
+    border-color: var(--ub-navy-900);
+    background: var(--ub-navy-900);
+    color: #fff;
+}
+.red-cat.is-active small,
+.red-cat.is-active .material-symbols-outlined {
+    color: var(--ub-gold-400);
+}
+
+/* ---------- Kartu produk: tautan & badge kategori ---------- */
+.red-product-body h3 a {
+    color: inherit;
+}
+.red-product-body h3 a:hover {
+    color: var(--ub-gold-700);
+}
+.red-cat-badge {
+    align-self: flex-start;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--ub-navy-50);
+    color: var(--ub-navy-600);
+    font: 600 10.5px/1.5 var(--ub-font-body);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.red-product-meta {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 1.5em;
+}
+
+/* ---------- Breadcrumb ---------- */
+.rd-crumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 18px;
+    color: var(--ub-navy-500);
+    font-size: 13px;
+}
+.rd-crumb a {
+    color: var(--ub-navy-600);
+    font-weight: 600;
+}
+.rd-crumb a:hover {
+    color: var(--ub-gold-700);
+}
+.rd-crumb > span:last-child {
+    color: var(--ub-navy-900);
+    font-weight: 600;
+}
+.rd-crumb .material-symbols-outlined {
+    font-size: 16px;
+    color: var(--ub-navy-300);
+}
+
+/* ---------- Detail utama ---------- */
+.rd-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 32px;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid var(--ub-navy-100);
+    border-radius: 20px;
+    box-shadow: var(--ub-shadow-sm);
+}
+
+.rd-media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 1px solid var(--ub-navy-100);
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--ub-navy-100), var(--ub-navy-50));
+}
+.rd-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.rd-media > span:not(.red-stock) {
+    color: var(--ub-navy-300);
+    font: 800 56px var(--ub-font-heading);
+}
+.rd-media.is-out img {
+    filter: grayscale(1);
+    opacity: 0.72;
+}
+.rd-media .red-stock {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+}
+
+.rd-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+.rd-eyebrow {
+    color: var(--ub-gold-700);
+    font: 700 11.5px var(--ub-font-body);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.rd-info h1 {
+    margin: 0;
+    color: var(--ub-navy-900);
+    font: 800 clamp(24px, 3.4vw, 34px)/1.2 var(--ub-font-heading);
+    letter-spacing: -0.02em;
+}
+.rd-subtitle {
+    margin: 0;
+    color: var(--ub-navy-500);
+    font-size: 14px;
+}
+
+/* ---------- Kotak pembelian ---------- */
+.rd-buybox {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 4px;
+    padding: 18px;
+    border: 1px solid var(--ub-navy-100);
+    border-radius: 14px;
+    background: var(--ub-navy-50);
+}
+.rd-price {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.rd-price small {
+    color: var(--ub-navy-500);
+    font-size: 12px;
+    font-weight: 600;
+}
+.rd-price strong {
+    color: var(--ub-navy-900);
+    font: 800 32px/1.1 var(--ub-font-heading);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.rd-buy-form {
+    display: flex;
+    gap: 10px;
+}
+.rd-buy-form input {
+    width: 84px;
+    height: 48px;
+    padding: 0 10px;
+    border: 1px solid var(--ub-navy-200);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ub-navy-900);
+    font: 600 15px var(--ub-font-body);
+    text-align: center;
+}
+.rd-buy-form input:focus {
+    outline: none;
+    border-color: var(--ub-gold-500);
+    box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.2);
+}
+.rd-buy-form button,
+.rd-buy-disabled {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+    height: 48px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--ub-gold-500), var(--ub-gold-600));
+    color: var(--ub-navy-950);
+    font: 700 14.5px var(--ub-font-body);
+    cursor: pointer;
+    transition: transform 0.18s ease, filter 0.18s ease;
+}
+.rd-buy-form button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+.rd-buy-disabled {
+    width: 100%;
+    background: var(--ub-navy-100);
+    color: var(--ub-navy-600);
+    cursor: not-allowed;
+}
+.rd-buy-form .material-symbols-outlined,
+.rd-buy-disabled .material-symbols-outlined,
+.rd-wa .material-symbols-outlined {
+    font-size: 20px;
+}
+.rd-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    border: 1px solid var(--ub-navy-200);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ub-navy-800);
+    font: 700 13.5px var(--ub-font-body);
+    transition: 0.16s ease;
+}
+.rd-wa:hover {
+    border-color: var(--ub-gold-500);
+    color: var(--ub-gold-700);
+}
+
+/* ---------- Spesifikasi ---------- */
+.rd-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--ub-navy-100);
+    border-radius: 12px;
+    background: var(--ub-navy-100);
+}
+.rd-specs > div {
+    padding: 12px 14px;
+    background: #fff;
+}
+.rd-specs dt {
+    color: var(--ub-navy-500);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.rd-specs dd {
+    margin: 4px 0 0;
+    color: var(--ub-navy-900);
+    font-size: 14px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.rd-desc h2 {
+    margin: 0 0 6px;
+    color: var(--ub-navy-900);
+    font: 700 16px var(--ub-font-heading);
+}
+.rd-desc p {
+    margin: 0;
+    color: var(--ub-navy-600);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.rd-notes {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.rd-notes li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ub-navy-600);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+.rd-notes .material-symbols-outlined {
+    font-size: 18px;
+    color: var(--ub-gold-700);
+}
+
+/* ---------- Produk serupa ---------- */
+.rd-related {
+    margin-top: 32px;
+}
+.rd-related > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+.rd-related h2 {
+    margin: 0;
+    font: 700 22px var(--ub-font-heading);
+    letter-spacing: -0.01em;
+}
+.rd-related > header a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--ub-gold-700);
+    font-size: 13px;
+    font-weight: 700;
+}
+.rd-related > header a .material-symbols-outlined {
+    font-size: 18px;
+}
+
+@media (max-width: 900px) {
+    .rd-detail {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 18px;
+    }
+    .rd-media {
+        aspect-ratio: 4 / 3;
+    }
+}
+@media (max-width: 560px) {
+    .rd-price strong {
+        font-size: 27px;
+    }
+    .rd-specs {
+        grid-template-columns: 1fr;
+    }
+    .rd-buy-form {
+        flex-direction: column;
+    }
+    .rd-buy-form input {
+        width: 100%;
+    }
+}

@@ -1,0 +1,338 @@
+/* =====================================================
+   PROFIL SAYA REDESIGN — tempel di PALING BAWAH app.css
+   Tema navy + gold tetap. Class baru berawalan "pf-".
+   (butuh blok SHOP REDESIGN "sx-" & ".sp-bar" yang sudah ada)
+   ===================================================== */
+
+.pf-layout {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+.pf-card {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(15, 27, 45, 0.035);
+}
+.pf-side { position: sticky; top: 92px; }
+
+/* ---------- Kartu identitas ---------- */
+.pf-identity {
+    position: relative;
+    overflow: hidden;
+    padding: 0 24px 24px;
+    text-align: center;
+}
+.pf-cover {
+    height: 104px;
+    margin: 0 -24px;
+    background: linear-gradient(115deg, #0e1d32, #1b385b);
+    position: relative;
+}
+.pf-cover:after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -80px;
+    width: 220px;
+    height: 220px;
+    border: 40px solid rgba(201, 162, 39, 0.14);
+    border-radius: 50%;
+}
+.pf-avatar-wrap {
+    position: relative;
+    display: block;
+    width: 104px;
+    height: 104px;
+    margin: -52px auto 14px;
+    cursor: pointer;
+}
+.pf-avatar {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 5px solid #fff;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e2c34c, #b28615);
+    color: #172235;
+    font-size: 34px;
+    box-shadow: 0 10px 24px rgba(13, 30, 55, 0.18);
+}
+.pf-avatar b { font-weight: 900; }
+.pf-avatar img { width: 100%; height: 100%; object-fit: cover; background: #fff; }
+.pf-cam {
+    position: absolute;
+    right: 2px;
+    bottom: 4px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--navy-2);
+    color: #f0d469;
+    transition: 0.16s ease;
+}
+.pf-avatar-wrap:hover .pf-cam { background: var(--gold); color: #172235; transform: scale(1.08); }
+.pf-avatar-wrap:focus-within .pf-cam { outline: 3px solid rgba(201, 162, 39, 0.4); }
+
+.pf-identity h2 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: -0.03em;
+}
+.pf-email {
+    margin: 4px 0 12px;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 13px;
+    text-overflow: ellipsis;
+}
+.pf-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 99px;
+    background: var(--gold-soft);
+    color: #8c6c0c;
+    font-size: 11.5px;
+    font-weight: 800;
+}
+
+.pf-progress {
+    margin-top: 20px;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fafbfd;
+    text-align: left;
+}
+.pf-progress-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+.pf-progress-top b { color: #8c6c0c; }
+
+.pf-meta {
+    display: grid;
+    gap: 4px;
+    margin: 18px 0 0;
+    padding: 16px 0 0;
+    border-top: 1px dashed #d5dce6;
+    list-style: none;
+    text-align: left;
+}
+.pf-meta li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 7px 0;
+    color: #3c4e65;
+    font-size: 13px;
+    line-height: 1.55;
+}
+.pf-meta .ic { margin-top: 2px; color: #a8820f; }
+.pf-meta span { min-width: 0; overflow-wrap: anywhere; }
+
+.pf-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 18px;
+    padding: 11px;
+    border: 1px solid #f1c4c7;
+    border-radius: 11px;
+    background: #fff;
+    color: var(--danger);
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    transition: 0.16s ease;
+}
+.pf-logout:hover { background: #fff5f5; border-color: #e9a3a8; }
+.pf-logout:focus-visible { outline: 3px solid rgba(192, 59, 67, 0.25); outline-offset: 2px; }
+
+/* ---------- Form ---------- */
+.pf-main { display: grid; gap: 18px; }
+.pf-section { padding: 26px; }
+.pf-section-head {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+}
+.pf-section-head > span {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    border-radius: 12px;
+    background: var(--gold-soft);
+    color: #8c6c0c;
+}
+.pf-section-head h2 { margin: 0; font-size: 17px; letter-spacing: -0.02em; }
+.pf-section-head p { margin: 3px 0 0; color: var(--muted); font-size: 12.5px; }
+
+.pf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+.pf-full { grid-column: 1 / -1; }
+.pf-label {
+    display: grid;
+    gap: 8px;
+    color: #2b3e59;
+    font-size: 13px;
+    font-weight: 760;
+}
+.pf-label .sx-field input { height: 46px; }
+.pf-label textarea {
+    min-height: 120px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    line-height: 1.6;
+}
+.pf-label textarea:focus { background: #fff; }
+
+.pf-pass input { padding-right: 44px; }
+.pf-eye {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #8a97a9;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: 0.16s ease;
+}
+.pf-eye:hover { background: #eef2f7; color: #8c6c0c; }
+.pf-eye .ic { position: static; transform: none; color: inherit; }
+
+.pf-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+    .pf-layout { grid-template-columns: 280px minmax(0, 1fr); }
+}
+@media (max-width: 820px) {
+    .pf-layout { grid-template-columns: 1fr; }
+    .pf-side { position: static; }
+}
+@media (max-width: 600px) {
+    .pf-grid { grid-template-columns: 1fr; }
+    .pf-section { padding: 20px 16px; }
+    .pf-actions { flex-direction: column-reverse; }
+    .pf-actions .sx-btn,
+    .pf-actions .sx-back { width: 100%; justify-content: center; }
+}
+
+/* =====================================================
+   TAMBAHAN: mode LIHAT / EDIT (tempel setelah blok pf-* di atas)
+   ===================================================== */
+
+/* Peralihan mode */
+.pf-layout[data-mode="view"] .pf-edit { display: none; }
+.pf-layout[data-mode="edit"] .pf-view { display: none; }
+.pf-view.pf-main,
+.pf-edit.pf-main { animation: pfFade 0.22s ease; }
+@keyframes pfFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Foto profil hanya bisa diganti saat mode edit */
+.pf-layout[data-mode="view"] .pf-cam { display: none; }
+.pf-layout[data-mode="view"] .pf-avatar-wrap { cursor: default; pointer-events: none; }
+
+/* Tombol di header kartu */
+.pf-section-head .pf-edit-btn { margin-left: auto; flex: 0 0 auto; min-height: 40px; }
+.pf-section-head > div { min-width: 0; }
+
+/* Tampilan data (read-only) */
+.pf-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--line);
+}
+.pf-info > div {
+    min-width: 0;
+    padding: 16px 18px;
+    background: #fff;
+}
+.pf-info .pf-full { grid-column: 1 / -1; }
+.pf-info dt {
+    margin-bottom: 7px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.pf-info dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: 14.5px;
+    font-weight: 650;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+.pf-info dd.is-empty { color: #a0aabb; font-weight: 500; font-style: italic; }
+.pf-dots { letter-spacing: 0.25em; color: #6b7a90 !important; }
+
+/* Banner mode edit */
+.pf-edit-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 16px;
+    border: 1px solid #eadfb0;
+    border-radius: 13px;
+    background: #fffbeb;
+    color: #6e5a14;
+    font-size: 13px;
+    line-height: 1.55;
+}
+.pf-edit-banner .ic { margin-top: 1px; color: #a8820f; }
+
+@media (max-width: 600px) {
+    .pf-info { grid-template-columns: 1fr; }
+    .pf-section-head { flex-wrap: wrap; }
+    .pf-section-head .pf-edit-btn { width: 100%; margin-left: 0; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pf-view.pf-main, .pf-edit.pf-main { animation: none; }
+}
+

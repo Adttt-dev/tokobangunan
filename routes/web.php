@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminCategoryController;
 use App\Http\Controllers\Admin\AdminContactController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminOrderController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ShopController::class, 'catalog'])->name('shop.catalog');
+Route::get('products/{product}', [ShopController::class, 'showProduct'])->name('shop.product.show');
 Route::get('login', [ShopAuthController::class, 'showLogin'])->name('login');
 Route::post('login', [ShopAuthController::class, 'login'])->name('shop.login.process');
 Route::middleware('auth')->put('login/profile', [CustomerProfileController::class, 'update'])->name('shop.profile.update');
@@ -38,6 +40,11 @@ Route::prefix('admin')
             ->name('logout');
 
         Route::resource('products', AdminProductController::class)
+            ->except('show');
+        Route::patch('products/{product}/stock', [AdminProductController::class, 'updateStock'])
+            ->name('products.stock');
+
+        Route::resource('categories', AdminCategoryController::class)
             ->except('show');
 
         Route::get('orders', [AdminOrderController::class, 'index'])
