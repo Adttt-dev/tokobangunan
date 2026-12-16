@@ -9,8 +9,20 @@ use App\Http\Controllers\CustomerProfileController;
 use App\Http\Controllers\ShopAuthController;
 use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 Route::get('/', [ShopController::class, 'catalog'])->name('shop.catalog');
+
+Route::get('media/{path}', function (string $path) {
+    abort_if(str_contains($path, '..'), 404);
+    abort_unless(Storage::disk('public')->exists($path), 404);
+
+    while (ob_get_level() > 0) {
+        ob_end_clean();
+    }
+
+    return response()->file(Storage::disk('public')->path($path));
+})->where('path', '.*')->name('media.show');
 Route::get('products/{product}', [ShopController::class, 'showProduct'])->name('shop.product.show');
 Route::get('login', [ShopAuthController::class, 'showLogin'])->name('login');
 Route::post('login', [ShopAuthController::class, 'login'])->name('shop.login.process');

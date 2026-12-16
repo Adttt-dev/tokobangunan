@@ -16,7 +16,7 @@
             <div class="shop-header-inner">
                 <a class="shop-brand" href="{{ route('shop.catalog') }}">
                     @if ($storeProfile?->logo)
-                        <img src="{{ asset('storage/' . $storeProfile->logo) }}" alt="Logo {{ $storeProfile->name }}">
+                        <img src="{{ asset('media/' . $storeProfile->logo) }}" alt="Logo {{ $storeProfile->name }}">
                     @else
                         <span>{{ strtoupper(mb_substr($storeProfile?->name ?: 'UB', 0, 2)) }}</span>
                     @endif

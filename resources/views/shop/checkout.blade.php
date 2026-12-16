@@ -89,7 +89,7 @@
                     <div class="sx-order-item">
                         <div class="sx-line-img">
                             @if ($item['product']->image)
-                                <img src="{{ asset('storage/' . $item['product']->image) }}" alt="{{ $item['product']->name }}">
+                                <img src="{{ asset('media/' . $item['product']->image) }}" alt="{{ $item['product']->name }}">
                             @else
                                 <span>UB</span>
                             @endif

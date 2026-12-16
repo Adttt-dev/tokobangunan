@@ -31,7 +31,7 @@
                 <label class="pf-avatar-wrap" title="Ganti foto profil">
                     <span class="pf-avatar" id="pfAvatar">
                         @if($user->avatar)
-                            <img src="{{ asset('storage/'.$user->avatar) }}" alt="Foto {{ $user->name }}">
+                            <img src="{{ asset('media/'.$user->avatar) }}" alt="Foto {{ $user->name }}">
                         @else
                             <b>{{ strtoupper(substr($user->name, 0, 1)) }}</b>
                         @endif

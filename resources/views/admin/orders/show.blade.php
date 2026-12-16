@@ -154,7 +154,7 @@
                                     <td>
                                         <div class="product-cell">
                                             @if ($item->product_image)
-                                                <img src="{{ asset('storage/' . $item->product_image) }}" alt="{{ $item->product_name }}">
+                                                <img src="{{ asset('media/' . $item->product_image) }}" alt="{{ $item->product_name }}">
                                             @else
                                                 <span class="product-thumb">UB</span>
                                             @endif

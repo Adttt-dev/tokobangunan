@@ -123,7 +123,7 @@
 
                 <div class="pd-preview" id="pdPreview">
                     @if ($product->image)
-                        <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
+                        <img src="{{ asset('media/' . $product->image) }}" alt="{{ $product->name }}">
                     @else
                         <div>
                             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="9" cy="9" r="1.6" /><path d="m21 15-4.5-4.5L8 19" /></svg>

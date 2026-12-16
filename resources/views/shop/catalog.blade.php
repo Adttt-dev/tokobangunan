@@ -32,7 +32,7 @@
     <section id="katalog-grid" class="red-products"><header><div><h2>{{ $activeCategory ? $activeCategory->name : 'Produk Tersedia' }}</h2><p>Harga toko terbaru &mdash; siap diambil di hari yang sama</p></div></header><div class="red-product-grid">
         @forelse ($products as $product)
             <article class="red-product {{ $product->stock < 1 ? 'is-out' : '' }}">
-                <a class="red-product-image" href="{{ route('shop.product.show', $product) }}">@if ($product->image)<img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" loading="lazy">@else<span>UB</span>@endif</a>
+                <a class="red-product-image" href="{{ route('shop.product.show', $product) }}">@if ($product->image)<img src="{{ asset('media/' . $product->image) }}" alt="{{ $product->name }}" loading="lazy">@else<span>UB</span>@endif</a>
                 <div class="red-product-body">
                     <span class="red-stock {{ $product->stock < 1 ? 'empty' : ($product->stock <= 5 ? 'low' : '') }}"><i></i>{{ $product->stock < 1 ? 'Stok habis' : ($product->stock <= 5 ? 'Stok menipis' : 'Stok tersedia') }} &middot; {{ $product->stock }} {{ $product->unit }}</span>
                     @if ($product->category)<span class="red-cat-badge">{{ $product->category->name }}</span>@endif

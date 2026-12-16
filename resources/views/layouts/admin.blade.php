@@ -15,7 +15,7 @@
             <a class="brand" href="{{ route('admin.dashboard') }}">
                 <span class="brand-mark">
                     @if ($storeProfile?->logo)
-                        <img src="{{ asset('storage/' . $storeProfile->logo) }}" alt="Logo {{ $storeProfile->name }}">
+                        <img src="{{ asset('media/' . $storeProfile->logo) }}" alt="Logo {{ $storeProfile->name }}">
                     @else
                         {{ strtoupper(mb_substr($storeProfile?->name ?: 'UB', 0, 2)) }}
                     @endif

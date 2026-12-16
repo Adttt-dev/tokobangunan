@@ -16,7 +16,7 @@
     <section class="rd-detail">
         <div class="rd-media {{ $product->stock < 1 ? 'is-out' : '' }}">
             @if ($product->image)
-                <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
+                <img src="{{ asset('media/' . $product->image) }}" alt="{{ $product->name }}">
             @else
                 <span>UB</span>
             @endif
@@ -105,7 +105,7 @@
                     <article class="red-product {{ $item->stock < 1 ? 'is-out' : '' }}">
                         <a class="red-product-image" href="{{ route('shop.product.show', $item) }}">
                             @if ($item->image)
-                                <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->name }}" loading="lazy">
+                                <img src="{{ asset('media/' . $item->image) }}" alt="{{ $item->name }}" loading="lazy">
                             @else
                                 <span>UB</span>
                             @endif

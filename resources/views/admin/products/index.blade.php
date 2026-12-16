@@ -59,7 +59,7 @@
                             <td data-label="Produk">
                                 <div class="pd-item">
                                     @if ($product->image)
-                                        <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
+                                        <img src="{{ asset('media/' . $product->image) }}" alt="{{ $product->name }}">
                                     @else
                                         <span>UB</span>
                                     @endif

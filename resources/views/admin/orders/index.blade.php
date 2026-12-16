@@ -50,7 +50,7 @@
                             <td data-label="Pesanan">
                                 <div class="od-product">
                                     @if ($firstItem?->product_image)
-                                        <img src="{{ asset('storage/' . $firstItem->product_image) }}"
+                                        <img src="{{ asset('media/' . $firstItem->product_image) }}"
                                             alt="{{ $firstItem->product_name }}">
                                     @else
                                         <span>UB</span>

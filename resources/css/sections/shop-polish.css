@@ -468,6 +468,7 @@ html:has(body.shop-body)::-webkit-scrollbar {
 /* gambar: rasio seragam 4:3 untuk semua produk */
 .red-product-image {
   position: relative;
+  display: block;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--ub-navy-50);
